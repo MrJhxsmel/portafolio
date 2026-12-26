@@ -432,7 +432,7 @@
           ¿Cómo te envío mis videos o clips pesados?
           <i data-lucide="plus" class="w-4 h-4 transition-transform duration-200 group-open:rotate-45"></i>
         </summary>
-        <p class="text-sm text-forest/75 mt-3">La forma más cómoda es subir tus clips a <strong>Google Drive</strong> o <strong>WeTransfer</strong> (con acceso para quien tenga el enlace) y pegarme el link directo en el formulario de abajo.</p>
+        <p class="text-sm text-forest/75 mt-3">La forma más cómoda es subir tus clips a <strong>Google Drive</strong> o <strong>WeTransfer</strong> (con acceso para quien tenga el enlace) y pegarme el link directo en el formulario de abajo o en el chat.</p>
       </details>
       <details class="group border-2 border-forest rounded-2xl p-5 bg-white/80">
         <summary class="font-bold cursor-pointer list-none flex justify-between items-center">
@@ -451,7 +451,7 @@
     </div>
   </section>
 
-  <!-- 10. Footer / Contacto solo por Correo (Web3Forms + respaldo mailto) -->
+  <!-- 10. Footer / Contacto solo por Correo -->
   <footer id="contacto" class="mt-16 bg-forest text-cream pt-16 pb-8 px-4 rounded-t-[2.5rem]">
     <div class="max-w-4xl mx-auto reveal">
       <div class="text-center mb-10">
@@ -520,10 +520,6 @@
                 class="border border-cream/30 text-cream font-bold px-6 py-3 rounded-full hover:bg-cream/10 transition-colors inline-flex items-center gap-2">
           <i data-lucide="copy" class="w-4 h-4"></i> <span id="copy-email-text">Copiar correo</span>
         </button>
-        <a id="tiktok-profile-link" href="https://www.tiktok.com/@jcar_autoboutique" target="_blank" rel="noopener noreferrer"
-           class="border border-cream/30 text-cream font-bold px-6 py-3 rounded-full hover:bg-cream/10 transition-colors inline-flex items-center gap-2">
-          <i data-lucide="clapperboard" class="w-4 h-4"></i> <span id="tiktok-profile-text">Ver trabajos en TikTok</span>
-        </a>
       </div>
 
       <div class="text-center font-display font-black text-6xl sm:text-8xl md:text-[9rem] leading-none tracking-tighter text-cream/10 select-none">
@@ -533,17 +529,55 @@
     </div>
   </footer>
 
+  <!-- Chat Widget Flotante Ligero -->
+  <div id="chat-widget" class="fixed bottom-5 right-5 z-50 flex flex-col items-end">
+    <div id="chat-panel" class="hidden w-[320px] sm:w-[350px] bg-cream border-2 border-forest rounded-3xl shadow-2xl overflow-hidden mb-3">
+      <div class="bg-forest text-cream px-4 py-3 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-full bg-mint text-forest font-display font-black text-sm flex items-center justify-center">j</div>
+          <div>
+            <p class="font-display font-extrabold text-sm leading-none">jhosmel</p>
+            <p class="text-[11px] text-mint mt-0.5 flex items-center gap-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-emeraldBrand"></span> Respuesta rápida por correo
+            </p>
+          </div>
+        </div>
+        <button id="chat-close" type="button" aria-label="Cerrar chat" class="p-1.5 rounded-full hover:bg-cream/15 transition-colors">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div id="chat-messages" class="p-4 space-y-3 max-h-[260px] overflow-y-auto text-sm bg-cream">
+        <div class="bg-white border border-forest/15 rounded-2xl rounded-tl-sm px-3.5 py-2.5 text-forest/90">
+          ¡Hola! Soy Jhosmel. ¿Qué tipo de video quieres editar o qué duda tienes?
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" onclick="quickReply('precios')" class="text-[11px] font-bold bg-mint/60 hover:bg-mint text-forest px-2.5 py-1 rounded-full transition-colors">¿Cuánto cuesta?</button>
+          <button type="button" onclick="quickReply('envio')" class="text-[11px] font-bold bg-mint/60 hover:bg-mint text-forest px-2.5 py-1 rounded-full transition-colors">¿Cómo envío clips?</button>
+          <button type="button" onclick="quickReply('tipos')" class="text-[11px] font-bold bg-mint/60 hover:bg-mint text-forest px-2.5 py-1 rounded-full transition-colors">¿Bodas o gameplay?</button>
+        </div>
+      </div>
+
+      <form id="chat-form" class="p-3 bg-white border-t border-forest/15 flex items-center gap-2">
+        <input id="chat-input" type="text" required placeholder="Escribe tu mensaje..."
+               class="flex-1 text-xs sm:text-sm bg-cream/60 border border-forest/20 rounded-full px-3.5 py-2 focus:border-emeraldBrand focus:outline-none" />
+        <button type="submit" aria-label="Enviar mensaje"
+                class="w-9 h-9 rounded-full bg-forest text-cream hover:bg-emeraldBrand hover:text-forest transition-colors flex items-center justify-center shrink-0">
+          <i data-lucide="send" class="w-4 h-4"></i>
+        </button>
+      </form>
+    </div>
+
+    <button id="chat-toggle" type="button" aria-label="Abrir chat"
+            class="bg-forest text-cream border-2 border-forest hover:bg-emeraldBrand hover:text-forest transition-colors rounded-full px-4 py-3 shadow-xl inline-flex items-center gap-2 font-bold text-sm">
+      <i data-lucide="message-square" class="w-5 h-5"></i>
+      <span>¿Hablamos?</span>
+    </button>
+  </div>
+
   <script>
-    // 1) Si obtienes tu Access Key gratis en https://web3forms.com con mrjhxsmel@gmail.com, pégala aquí:
+    // Si obtienes tu Access Key gratis en https://web3forms.com con mrjhxsmel@gmail.com, pégala aquí:
     const WEB3FORMS_ACCESS_KEY = '';
-
-    // 2) Cuando quieras enlazar tu propia cuenta de editor en TikTok, pégala aquí:
-    const TIKTOK_PROFILE_URL = '';
-
-    if (TIKTOK_PROFILE_URL) {
-      document.getElementById('tiktok-profile-link').href = TIKTOK_PROFILE_URL;
-      document.getElementById('tiktok-profile-text').textContent = 'Sígueme en TikTok';
-    }
 
     const projects = [
       {
@@ -738,7 +772,7 @@
               </div>
               <span class="text-xs font-bold uppercase tracking-widest text-mint mb-1">${p.category}</span>
               <h3 class="font-display font-extrabold text-2xl">${p.title}</h3>
-              <p class="text-xs text-cream/90 mt-2 max-w-[210px]">Toca para ver en TikTok</p>
+              <p class="text-xs text-cream/90 mt-2 max-w-[210px]">Toca para ver el video</p>
             </div>
             <span class="absolute top-4 right-4 z-10 text-[11px] font-bold bg-forest/80 px-3 py-1 rounded-full">
               9:16 · #0${index + 1}
@@ -747,7 +781,7 @@
           <div class="p-4 flex items-center justify-between bg-cream border-t-2 border-forest">
             <span class="text-xs font-bold text-forest/80">@jcar_autoboutique</span>
             <span class="text-xs font-extrabold text-emeraldBrand group-hover:underline inline-flex items-center gap-1">
-              Abrir en TikTok <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              Ver video <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
             </span>
           </div>
         </a>
@@ -772,6 +806,7 @@
       lucide.createIcons();
     }
 
+    // Formulario principal
     const form = document.getElementById('contact-form');
     const statusEl = document.getElementById('form-status');
     const submitBtn = document.getElementById('submit-btn');
@@ -829,6 +864,75 @@
       } finally {
         submitBtn.disabled = false;
         submitText.textContent = 'Enviar mensaje a mrjhxsmel@gmail.com';
+      }
+    });
+
+    // Chat Widget interactivo
+    const chatToggle = document.getElementById('chat-toggle');
+    const chatClose = document.getElementById('chat-close');
+    const chatPanel = document.getElementById('chat-panel');
+    const chatMessages = document.getElementById('chat-messages');
+    const chatForm = document.getElementById('chat-form');
+    const chatInput = document.getElementById('chat-input');
+
+    function appendChatMsg(text, isUser = false) {
+      const bubble = document.createElement('div');
+      bubble.className = isUser
+        ? 'ml-auto max-w-[85%] bg-forest text-cream rounded-2xl rounded-tr-sm px-3.5 py-2 text-xs sm:text-sm'
+        : 'max-w-[90%] bg-white border border-forest/15 rounded-2xl rounded-tl-sm px-3.5 py-2 text-xs sm:text-sm text-forest/90';
+      bubble.textContent = text;
+      chatMessages.appendChild(bubble);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    chatToggle.addEventListener('click', () => {
+      chatPanel.classList.toggle('hidden');
+      if (!chatPanel.classList.contains('hidden')) chatInput.focus();
+    });
+    chatClose.addEventListener('click', () => chatPanel.classList.add('hidden'));
+
+    window.quickReply = function(topic) {
+      if (topic === 'precios') {
+        appendChatMsg('¿Cuánto cuesta?', true);
+        appendChatMsg('Tengo planes desde S/ 30 por clip corto y planes mensuales desde S/ 110. Revisa la sección "Planes" o cuéntame qué video necesitas.');
+      } else if (topic === 'envio') {
+        appendChatMsg('¿Cómo te envío mis clips?', true);
+        appendChatMsg('Súbelos a Google Drive o WeTransfer (con acceso por enlace) y pégame el link aquí o en el formulario de contacto.');
+      } else if (topic === 'tipos') {
+        appendChatMsg('¿Editas bodas o gameplay?', true);
+        appendChatMsg('¡Sí! Edito gameplay (16:9 y 9:16), TikTok/Reels para negocios, bodas, aniversarios, cumpleaños y eventos.');
+      }
+    };
+
+    chatForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const msg = chatInput.value.trim();
+      if (!msg) return;
+      appendChatMsg(msg, true);
+      chatInput.value = '';
+
+      if (!WEB3FORMS_ACCESS_KEY) {
+        appendChatMsg('¡Gracias! Abriendo tu correo para enviarme este mensaje directo a mrjhxsmel@gmail.com...');
+        setTimeout(() => {
+          window.location.href = `mailto:mrjhxsmel@gmail.com?subject=${encodeURIComponent('Consulta desde el chat del portafolio')}&body=${encodeURIComponent(msg)}`;
+        }, 600);
+        return;
+      }
+
+      try {
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            access_key: WEB3FORMS_ACCESS_KEY,
+            subject: 'Mensaje desde el Chat del Portafolio',
+            message: msg,
+          }),
+        });
+        const data = await res.json();
+        appendChatMsg(data.success ? '¡Listo! Recibí tu mensaje y te responderé por correo.' : 'Hubo un problema. Escríbeme directo a mrjhxsmel@gmail.com.');
+      } catch {
+        appendChatMsg('Error de conexión. Escríbeme directo a mrjhxsmel@gmail.com.');
       }
     });
 
