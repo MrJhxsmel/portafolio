@@ -396,7 +396,7 @@
       <div class="border-2 border-forest rounded-3xl p-6 bg-white/70 card-hover reveal">
         <span class="font-display font-black text-3xl text-emeraldBrand">01</span>
         <h3 class="font-bold text-lg mt-2 mb-1">Me pasas tus clips</h3>
-        <p class="text-sm text-forest/75">Por Drive, WeTransfer o el enlace que te quede más cómodo en el correo.</p>
+        <p class="text-sm text-forest/75">Súbelos a Google Drive o WeTransfer y pega el enlace en el correo.</p>
       </div>
       <div class="border-2 border-forest rounded-3xl p-6 bg-white/70 card-hover reveal">
         <span class="font-display font-black text-3xl text-emeraldBrand">02</span>
@@ -426,6 +426,13 @@
           <i data-lucide="plus" class="w-4 h-4 transition-transform duration-200 group-open:rotate-45"></i>
         </summary>
         <p class="text-sm text-forest/75 mt-3">Edito de todo un poco: gameplay en 16:9 o 9:16, TikTok/Reels para marcas, bodas, aniversarios, cumpleaños, viajes y recuerdos familiares.</p>
+      </details>
+      <details class="group border-2 border-forest rounded-2xl p-5 bg-white/80">
+        <summary class="font-bold cursor-pointer list-none flex justify-between items-center">
+          ¿Cómo te envío mis videos o clips pesados?
+          <i data-lucide="plus" class="w-4 h-4 transition-transform duration-200 group-open:rotate-45"></i>
+        </summary>
+        <p class="text-sm text-forest/75 mt-3">La forma más cómoda es subir tus clips a <strong>Google Drive</strong> o <strong>WeTransfer</strong> (con acceso para quien tenga el enlace) y pegarme el link directo en el formulario de abajo.</p>
       </details>
       <details class="group border-2 border-forest rounded-2xl p-5 bg-white/80">
         <summary class="font-bold cursor-pointer list-none flex justify-between items-center">
@@ -488,11 +495,15 @@
             </select>
           </div>
         </div>
-        <div class="mb-4">
-          <label for="video-note" class="block text-xs font-extrabold uppercase tracking-wider mb-1.5">Cuéntame brevemente tu idea (opcional)</label>
-          <input id="video-note" name="message" type="text" placeholder="Ej: Tengo 30 mins de gameplay o clips de una boda..."
+        <div class="mb-2">
+          <label for="video-note" class="block text-xs font-extrabold uppercase tracking-wider mb-1.5">Cuéntame tu idea o pega tu enlace de Drive / WeTransfer (opcional)</label>
+          <input id="video-note" name="message" type="text" placeholder="Ej: Tengo 30 mins de gameplay — https://drive.google.com/..."
                  class="w-full rounded-xl border-2 border-forest/20 bg-white px-4 py-2.5 text-sm focus:border-emeraldBrand focus:outline-none" />
         </div>
+        <p class="text-[11px] text-forest/65 mb-4 flex items-center gap-1.5">
+          <i data-lucide="folder-up" class="w-3.5 h-3.5 shrink-0"></i>
+          Tip: Si ya tienes tus clips listos, súbelos a Google Drive o WeTransfer y pega el enlace arriba.
+        </p>
         <button id="submit-btn" type="submit"
                 class="w-full bg-forest text-cream font-bold py-3.5 rounded-full hover:bg-emeraldBrand hover:text-forest transition-colors inline-flex items-center justify-center gap-2">
           <i data-lucide="send" class="w-4 h-4"></i> <span id="submit-text">Enviar mensaje a mrjhxsmel@gmail.com</span>
@@ -509,9 +520,9 @@
                 class="border border-cream/30 text-cream font-bold px-6 py-3 rounded-full hover:bg-cream/10 transition-colors inline-flex items-center gap-2">
           <i data-lucide="copy" class="w-4 h-4"></i> <span id="copy-email-text">Copiar correo</span>
         </button>
-        <a href="https://www.tiktok.com/@jcar_autoboutique" target="_blank" rel="noopener noreferrer"
+        <a id="tiktok-profile-link" href="https://www.tiktok.com/@jcar_autoboutique" target="_blank" rel="noopener noreferrer"
            class="border border-cream/30 text-cream font-bold px-6 py-3 rounded-full hover:bg-cream/10 transition-colors inline-flex items-center gap-2">
-          <i data-lucide="clapperboard" class="w-4 h-4"></i> Ver trabajos en TikTok
+          <i data-lucide="clapperboard" class="w-4 h-4"></i> <span id="tiktok-profile-text">Ver trabajos en TikTok</span>
         </a>
       </div>
 
@@ -523,8 +534,16 @@
   </footer>
 
   <script>
-    // Si obtienes tu Access Key gratis en https://web3forms.com con mrjhxsmel@gmail.com, pégala aquí:
+    // 1) Si obtienes tu Access Key gratis en https://web3forms.com con mrjhxsmel@gmail.com, pégala aquí:
     const WEB3FORMS_ACCESS_KEY = '';
+
+    // 2) Cuando quieras enlazar tu propia cuenta de editor en TikTok, pégala aquí:
+    const TIKTOK_PROFILE_URL = '';
+
+    if (TIKTOK_PROFILE_URL) {
+      document.getElementById('tiktok-profile-link').href = TIKTOK_PROFILE_URL;
+      document.getElementById('tiktok-profile-text').textContent = 'Sígueme en TikTok';
+    }
 
     const projects = [
       {
@@ -543,7 +562,6 @@
       },
     ];
 
-    // Precios referenciales editables aquí en un solo lugar
     const catalog = {
       redes: {
         label: 'TikTok / Reels / Marcas',
@@ -754,7 +772,6 @@
       lucide.createIcons();
     }
 
-    // Envío directo con Web3Forms (si hay Access Key) o respaldo automático mailto:
     const form = document.getElementById('contact-form');
     const statusEl = document.getElementById('form-status');
     const submitBtn = document.getElementById('submit-btn');
@@ -771,7 +788,7 @@
       if (!WEB3FORMS_ACCESS_KEY) {
         const subject = `Quiero editar un video: ${category}`;
         let body = `Hola Jhosmel,\n\nSoy ${name} (${email}).\n- Categoría: ${category}\n- Modalidad / Formato: ${format}`;
-        if (note) body += `\n- Detalle: ${note}`;
+        if (note) body += `\n- Detalle / Enlace: ${note}`;
         body += `\n\n¡Quedo atento!`;
         window.location.href = `mailto:mrjhxsmel@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
         return;
