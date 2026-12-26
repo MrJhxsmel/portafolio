@@ -352,7 +352,7 @@
     </div>
   </section>
 
-  <!-- 7. Planes por CATEGORÍA + Switch (Por video / Mensual) + Ventajas y Desventajas -->
+  <!-- 7. Planes por CATEGORÍA + Switch (Por video / Mensual) -->
   <section id="planes" class="py-20 px-4 max-w-6xl mx-auto">
     <div class="text-center max-w-2xl mx-auto mb-8 reveal">
       <span class="text-xs font-extrabold uppercase tracking-widest text-emeraldBrand">Planes por categoría</span>
@@ -390,7 +390,6 @@
     </div>
 
     <div id="plans-grid" class="grid md:grid-cols-3 gap-6 items-stretch"></div>
-    <div id="pros-cons-box" class="mt-8 grid md:grid-cols-2 gap-6"></div>
 
     <p class="text-center text-xs text-forest/65 mt-6">
       Medios de pago coordinables por correo (transferencia, Yape/Plin o PayPal para clientes del exterior).
@@ -682,33 +681,6 @@
       },
     };
 
-    const prosConsData = {
-      video: {
-        pros: [
-          'Cero compromiso mensual: pagas solo cuando necesitas un video.',
-          'Perfecto para probar mi estilo y ver cómo quedan tus clips.',
-          'Ideal para fechas puntuales como bodas, aniversarios o cumpleaños.',
-        ],
-        cons: [
-          'El costo por video suele ser un poco mayor que en un plan mensual.',
-          'La entrega depende de la disponibilidad de agenda en ese momento.',
-          'Si publicas seguido, coordinar cada video por separado toma más tiempo.',
-        ],
-      },
-      mensual: {
-        pros: [
-          'Mejor precio por cada video editado en comparación al pago único.',
-          'Prioridad en mi agenda para que nunca te quedes sin contenido.',
-          'Estética consistente en todo tu canal, tienda o perfil de redes.',
-        ],
-        cons: [
-          'Requiere constancia enviando clips cada semana o mes.',
-          'No es necesario si solo buscas editar un evento único o esporádico.',
-          'Implica un compromiso mensual para aprovechar la tarifa reducida.',
-        ],
-      },
-    };
-
     let currentCategory = 'redes';
     let currentMode = 'video';
 
@@ -762,26 +734,6 @@
           </div>
         `;
       }).join('');
-
-      const pc = prosConsData[currentMode];
-      document.getElementById('pros-cons-box').innerHTML = `
-        <div class="bg-mint/30 border-2 border-forest rounded-3xl p-6">
-          <p class="text-xs font-extrabold uppercase tracking-wider text-forest mb-3 flex items-center gap-2">
-            <i data-lucide="thumbs-up" class="w-4 h-4"></i> Ventajas (${isVideo ? 'Por video' : 'Mensual'})
-          </p>
-          <ul class="space-y-2 text-sm text-forest/90">
-            ${pc.pros.map((item) => `<li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emeraldBrand shrink-0 mt-0.5"></i> ${item}</li>`).join('')}
-          </ul>
-        </div>
-        <div class="bg-white border-2 border-forest/40 rounded-3xl p-6">
-          <p class="text-xs font-extrabold uppercase tracking-wider text-forest/80 mb-3 flex items-center gap-2">
-            <i data-lucide="info" class="w-4 h-4"></i> Desventajas (${isVideo ? 'Por video' : 'Mensual'})
-          </p>
-          <ul class="space-y-2 text-sm text-forest/80">
-            ${pc.cons.map((item) => `<li class="flex items-start gap-2"><i data-lucide="minus-circle" class="w-4 h-4 text-forest/60 shrink-0 mt-0.5"></i> ${item}</li>`).join('')}
-          </ul>
-        </div>
-      `;
 
       lucide.createIcons();
     }
