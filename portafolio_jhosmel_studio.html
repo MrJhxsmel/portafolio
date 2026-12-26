@@ -769,27 +769,38 @@
           </div>
         </div>
 
-        <!-- Paso 2: Modalidad y Formato -->
+        <!-- Paso 2: Plan (2 opciones) y Formato (3 opciones) -->
         <div class="quiz-step" data-step="2">
-          <p class="font-display font-extrabold text-xl md:text-2xl mb-4">¿Cómo y en qué formato lo necesitas?</p>
-          <div class="grid sm:grid-cols-2 gap-3 mb-6">
-            <button type="button" data-fmt-val="Por video — Vertical (9:16)" class="quiz-option selected rounded-2xl p-4 text-left">
-              <p class="font-display font-extrabold text-sm">Por video · Vertical (9:16)</p>
-              <p class="text-[11px] opacity-75 mt-0.5">Ideal para TikTok, Reels y Shorts</p>
+          <p class="font-display font-extrabold text-xl md:text-2xl mb-4">¿Qué plan y formato prefieres?</p>
+
+          <p class="text-xs font-extrabold uppercase tracking-wider text-forest/70 mb-2">1. Plan</p>
+          <div class="grid grid-cols-2 gap-3 mb-5">
+            <button type="button" data-plan-val="Por video" class="quiz-option selected rounded-2xl p-4 text-left">
+              <p class="font-display font-extrabold text-sm">Por video</p>
+              <p class="text-[11px] opacity-75 mt-0.5">Pago único puntual</p>
             </button>
-            <button type="button" data-fmt-val="Por video — Horizontal (16:9)" class="quiz-option rounded-2xl p-4 text-left">
-              <p class="font-display font-extrabold text-sm">Por video · Horizontal (16:9)</p>
-              <p class="text-[11px] opacity-75 mt-0.5">Ideal para YouTube y Bodas</p>
-            </button>
-            <button type="button" data-fmt-val="Plan Mensual — Vertical (9:16)" class="quiz-option rounded-2xl p-4 text-left">
-              <p class="font-display font-extrabold text-sm">Mensual · Vertical (9:16)</p>
-              <p class="text-[11px] opacity-75 mt-0.5">Constancia semanal con ahorro</p>
-            </button>
-            <button type="button" data-fmt-val="Ambos formatos (9:16 + 16:9)" class="quiz-option rounded-2xl p-4 text-left">
-              <p class="font-display font-extrabold text-sm">Ambos formatos</p>
-              <p class="text-[11px] opacity-75 mt-0.5">Video largo + clips verticales</p>
+            <button type="button" data-plan-val="Plan Mensual" class="quiz-option rounded-2xl p-4 text-left">
+              <p class="font-display font-extrabold text-sm">Mensual</p>
+              <p class="text-[11px] opacity-75 mt-0.5">Constancia con ahorro</p>
             </button>
           </div>
+
+          <p class="text-xs font-extrabold uppercase tracking-wider text-forest/70 mb-2">2. Formato</p>
+          <div class="grid sm:grid-cols-3 gap-3 mb-6">
+            <button type="button" data-fmt-only="Vertical (9:16)" class="quiz-option selected rounded-2xl p-3.5 text-left">
+              <p class="font-display font-extrabold text-sm">Vertical (9:16)</p>
+              <p class="text-[11px] opacity-75 mt-0.5">TikTok, Reels, Shorts</p>
+            </button>
+            <button type="button" data-fmt-only="Horizontal (16:9)" class="quiz-option rounded-2xl p-3.5 text-left">
+              <p class="font-display font-extrabold text-sm">Horizontal (16:9)</p>
+              <p class="text-[11px] opacity-75 mt-0.5">YouTube, Bodas</p>
+            </button>
+            <button type="button" data-fmt-only="Ambos (9:16 + 16:9)" class="quiz-option rounded-2xl p-3.5 text-left">
+              <p class="font-display font-extrabold text-sm">Ambos</p>
+              <p class="text-[11px] opacity-75 mt-0.5">Largo + clips cortos</p>
+            </button>
+          </div>
+
           <div class="flex items-center justify-between gap-3">
             <button type="button" onclick="goQuizStep(1)" class="border-2 border-forest/25 text-forest font-bold px-5 py-2.5 rounded-full hover:border-forest transition-colors inline-flex items-center gap-1.5">
               <i data-lucide="arrow-left" class="w-4 h-4"></i> Atrás
@@ -1303,11 +1314,28 @@
       });
     });
 
-    document.querySelectorAll('[data-fmt-val]').forEach((btn) => {
+    let selectedPlan = 'Por video';
+    let selectedFmt = 'Vertical (9:16)';
+    function syncFormatValue() {
+      document.getElementById('video-format').value = `${selectedPlan} — ${selectedFmt}`;
+    }
+    syncFormatValue();
+
+    document.querySelectorAll('[data-plan-val]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('[data-fmt-val]').forEach((b) => b.classList.remove('selected'));
+        document.querySelectorAll('[data-plan-val]').forEach((b) => b.classList.remove('selected'));
         btn.classList.add('selected');
-        document.getElementById('video-format').value = btn.dataset.fmtVal;
+        selectedPlan = btn.dataset.planVal;
+        syncFormatValue();
+      });
+    });
+
+    document.querySelectorAll('[data-fmt-only]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-fmt-only]').forEach((b) => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        selectedFmt = btn.dataset.fmtOnly;
+        syncFormatValue();
       });
     });
   </script>
