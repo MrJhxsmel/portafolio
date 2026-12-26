@@ -80,12 +80,23 @@
       border: 1.5px solid #0B3B2C;
       background: #FAF7F2;
     }
-    .marquee-wrap { overflow: hidden; display: flex; user-select: none; }
-    .marquee-track { display: flex; white-space: nowrap; animation: marquee 30s linear infinite; }
-    .marquee-wrap:hover .marquee-track { animation-play-state: paused; }
+    .marquee-wrap {
+      overflow: hidden;
+      display: flex;
+      user-select: none;
+      contain: layout paint;
+    }
+    .marquee-track {
+      display: flex;
+      white-space: nowrap;
+      will-change: transform;
+      transform: translate3d(0, 0, 0);
+      backface-visibility: hidden;
+      animation: marquee 28s linear infinite;
+    }
     @keyframes marquee {
-      from { transform: translateX(0); }
-      to { transform: translateX(-50%); }
+      from { transform: translate3d(0, 0, 0); }
+      to { transform: translate3d(-50%, 0, 0); }
     }
     @keyframes spinSlow {
       from { transform: rotate(0deg); }
@@ -843,16 +854,26 @@
             <button type="button" onclick="goQuizStep(2)" class="border-2 border-forest/25 text-forest font-bold px-5 py-2.5 rounded-full hover:border-forest transition-colors inline-flex items-center gap-1.5">
               <i data-lucide="arrow-left" class="w-4 h-4"></i> Atrás
             </button>
-            <button id="submit-btn" type="submit"
-                    class="flex-1 sm:flex-initial bg-forest text-cream font-bold px-7 py-3 rounded-full hover:bg-emeraldBrand hover:text-forest transition-colors inline-flex items-center justify-center gap-2">
-              <i data-lucide="send" class="w-4 h-4"></i> <span id="submit-text">Enviar a mrjhxsmel@gmail.com</span>
-            </button>
+            <div class="flex flex-wrap items-center gap-2 flex-1 sm:flex-initial justify-end">
+              <button id="wa-quiz-btn" type="button"
+                      class="bg-emeraldBrand text-forest font-bold px-6 py-3 rounded-full hover:bg-mint transition-colors inline-flex items-center justify-center gap-2">
+                <i data-lucide="message-circle" class="w-4 h-4"></i> Enviar por WhatsApp
+              </button>
+              <button id="submit-btn" type="submit"
+                      class="bg-forest text-cream font-bold px-6 py-3 rounded-full hover:bg-emeraldBrand hover:text-forest transition-colors inline-flex items-center justify-center gap-2">
+                <i data-lucide="send" class="w-4 h-4"></i> <span id="submit-text">Enviar correo</span>
+              </button>
+            </div>
           </div>
           <p id="form-status" class="text-center text-xs font-bold mt-3 hidden"></p>
         </div>
       </form>
 
       <div class="flex flex-wrap justify-center gap-3 mb-10">
+        <button id="wa-footer-btn" type="button"
+                class="bg-mint text-forest font-bold px-6 py-3 rounded-full hover:bg-emeraldBrand transition-colors inline-flex items-center gap-2">
+          <i data-lucide="message-circle" class="w-4 h-4"></i> Escribir por WhatsApp
+        </button>
         <a href="mailto:mrjhxsmel@gmail.com?subject=Quiero%20editar%20un%20video"
            class="border border-cream/30 text-cream font-bold px-6 py-3 rounded-full hover:bg-cream/10 transition-colors inline-flex items-center gap-2">
           <i data-lucide="mail" class="w-4 h-4"></i> mrjhxsmel@gmail.com
@@ -1338,6 +1359,42 @@
         syncFormatValue();
       });
     });
+  </script>
+  <script>
+    // Tu número se mantiene en código (no se muestra en pantalla).
+    // Se arma en partes para que no aparezca en texto plano.
+    const _wa = ['51', '954', '360', '101'].join('');
+
+    function openWhatsApp(text) {
+      window.open(`https://wa.me/${_wa}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+    }
+
+    const waQuizBtn = document.getElementById('wa-quiz-btn');
+    if (waQuizBtn) {
+      waQuizBtn.addEventListener('click', () => {
+        const name = (document.getElementById('client-name')?.value || '').trim();
+        const email = (document.getElementById('client-email')?.value || '').trim();
+        const category = document.getElementById('video-type')?.value || '';
+        const format = document.getElementById('video-format')?.value || '';
+        const note = (document.getElementById('video-note')?.value || '').trim();
+
+        let msg = `Hola Jhosmel, quiero editar un video.`;
+        if (name) msg += `\n• Nombre: ${name}`;
+        if (email) msg += `\n• Correo: ${email}`;
+        if (category) msg += `\n• Categoría: ${category}`;
+        if (format) msg += `\n• Plan y formato: ${format}`;
+        if (note) msg += `\n• Detalle / Enlace: ${note}`;
+
+        openWhatsApp(msg);
+      });
+    }
+
+    const waFooterBtn = document.getElementById('wa-footer-btn');
+    if (waFooterBtn) {
+      waFooterBtn.addEventListener('click', () => {
+        openWhatsApp('Hola Jhosmel, vengo de tu portafolio y quiero cotizar un video.');
+      });
+    }
   </script>
 </body>
 </html>
