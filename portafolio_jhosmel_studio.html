@@ -41,6 +41,19 @@
         },
       },
     };
+
+    // Barra de progreso de scroll
+    const scrollBar = document.getElementById('scroll-progress');
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement;
+      const scrolled = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+      if (scrollBar) scrollBar.style.width = `${Math.min(100, Math.max(0, scrolled))}%`;
+    }, { passive: true });
+
+    // Stagger automático en elementos .reveal
+    document.querySelectorAll('.reveal').forEach((el, i) => {
+      el.style.transitionDelay = `${(i % 4) * 70}ms`;
+    });
   </script>
   <style>
     html { scroll-behavior: smooth; }
@@ -95,9 +108,79 @@
       .spin-slow, .marquee-track, .hero-in { animation: none !important; }
       .reveal { opacity: 1; transform: none; transition: none; }
     }
+
+    /* Barra de progreso superior */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, #10B981, #A7F3D0, #0B3B2C);
+      z-index: 60;
+      transition: width 0.08s linear;
+    }
+
+    /* Flotación suave */
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+    .float-soft { animation: floatSoft 4.2s ease-in-out infinite; }
+
+    /* Pulso suave para el botón flotante de chat */
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+      70% { box-shadow: 0 0 0 12px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+    .pulse-ring { animation: pulseRing 2.6s ease-out infinite; }
+
+    /* Entrada suave de tarjetas de planes al cambiar categoría o switch */
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .pop-in { animation: popIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+    /* Micro-interacción en botones */
+    .card-hover:active { transform: translateY(-1px) scale(0.99); }
+    a:active, button:active { transform: scale(0.97); }
+    a, button { transition: transform 0.16s ease-out, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease; }
+
+    /* Brillo sutil en CTA principal del hero */
+    .btn-shimmer {
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-shimmer::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.28), transparent);
+      transition: left 0.55s ease;
+    }
+    .btn-shimmer:hover::after { left: 140%; }
+
+    /* Stagger reveal suave */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px) scale(0.99);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.is-visible { opacity: 1; transform: translateY(0) scale(1); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .float-soft, .pulse-ring, .pop-in { animation: none !important; }
+      .btn-shimmer::after { display: none; }
+    }
   </style>
 </head>
 <body class="font-sans selection:bg-mint selection:text-forest">
+  <div id="scroll-progress" aria-hidden="true"></div>
 
   <!-- 1. Navbar flotante con menú móvil -->
   <header class="fixed top-4 left-0 right-0 z-40 px-4 flex flex-col items-center">
@@ -155,7 +238,7 @@
     </p>
 
     <div class="hero-in mt-8 flex flex-wrap justify-center gap-3" style="animation-delay: 0.2s;">
-      <a href="#planes" class="bg-forest text-cream font-bold px-6 py-3 rounded-full hover:bg-emeraldBrand hover:text-forest transition-colors inline-flex items-center gap-2">
+      <a href="#planes" class="btn-shimmer bg-forest text-cream font-bold px-6 py-3 rounded-full hover:bg-emeraldBrand hover:text-forest transition-colors inline-flex items-center gap-2">
         <i data-lucide="sparkles" class="w-4 h-4"></i> Ver planes y precios
       </a>
       <a href="#proyectos" class="pill-tag font-bold px-6 py-3 rounded-full hover:bg-mint transition-colors inline-flex items-center gap-2">
@@ -216,12 +299,11 @@
           <span class="pill-tag px-3.5 py-1.5 rounded-full text-xs font-bold">Cumpleaños & Eventos</span>
           <span class="pill-tag px-3.5 py-1.5 rounded-full text-xs font-bold">Marcas & Negocios</span>
           <span class="pill-tag px-3.5 py-1.5 rounded-full text-xs font-bold">Viajes & Recuerdos</span>
-          <span class="pill-tag px-3.5 py-1.5 rounded-full text-xs font-bold">Motion Graphics & SFX</span>
         </div>
       </div>
 
       <div class="md:col-span-5 reveal space-y-4">
-        <div class="bg-forest text-cream rounded-3xl p-8 shadow-xl card-hover">
+        <div class="bg-forest text-cream rounded-3xl p-8 shadow-xl card-hover float-soft">
           <p class="text-mint text-xs font-bold uppercase tracking-widest mb-3">Lo que me diferencia</p>
           <p class="font-display text-2xl md:text-3xl font-bold leading-snug mb-6">
             "De esos 40 videos sueltos en tu galería o tu PC, saco el video que sí vas a querer compartir."
@@ -288,14 +370,12 @@
       <span class="mx-6">★ TIKTOK & REELS</span>
       <span class="mx-6">★ CUMPLEAÑOS & EVENTOS</span>
       <span class="mx-6">★ MARCAS & NEGOCIOS</span>
-      <span class="mx-6">★ MOTION GRAPHICS & SFX</span>
       <span class="mx-6">★ FORMATO 9:16 Y 16:9</span>
       <span class="mx-6">★ GAMEPLAY & HIGHLIGHTS</span>
       <span class="mx-6">★ BODAS & ANIVERSARIOS</span>
       <span class="mx-6">★ TIKTOK & REELS</span>
       <span class="mx-6">★ CUMPLEAÑOS & EVENTOS</span>
       <span class="mx-6">★ MARCAS & NEGOCIOS</span>
-      <span class="mx-6">★ MOTION GRAPHICS & SFX</span>
       <span class="mx-6">★ FORMATO 9:16 Y 16:9</span>
     </div>
   </div>
@@ -321,7 +401,7 @@
         <h2 class="font-display font-extrabold text-3xl md:text-5xl mt-1 mb-10">Edito de todo un poco</h2>
       </div>
 
-      <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-5">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
         <div class="bg-cream text-forest rounded-3xl p-6 card-hover reveal">
           <div class="w-10 h-10 rounded-xl bg-mint flex items-center justify-center mb-4">
             <i data-lucide="gamepad-2" class="w-5 h-5"></i>
@@ -346,20 +426,12 @@
           <p class="text-sm text-forest/75">Fiestas, graduaciones, viajes o reuniones familiares convertidos en un video fácil de compartir.</p>
         </div>
 
-        <div class="bg-cream text-forest rounded-3xl p-6 card-hover reveal">
-          <div class="w-10 h-10 rounded-xl bg-mint flex items-center justify-center mb-4">
+        <div class="bg-mint text-forest rounded-3xl p-6 card-hover reveal">
+          <div class="w-10 h-10 rounded-xl bg-forest text-mint flex items-center justify-center mb-4">
             <i data-lucide="smartphone" class="w-5 h-5"></i>
           </div>
           <h3 class="font-display font-extrabold text-xl mb-2">TikTok, Reels & Marcas</h3>
-          <p class="text-sm text-forest/75">Edición dinámica con subtítulos claros, cortes rápidos y voz en off opcional.</p>
-        </div>
-
-        <div class="bg-mint text-forest rounded-3xl p-6 card-hover reveal">
-          <div class="w-10 h-10 rounded-xl bg-forest text-mint flex items-center justify-center mb-4">
-            <i data-lucide="layers" class="w-5 h-5"></i>
-          </div>
-          <h3 class="font-display font-extrabold text-xl mb-2">Motion Graphics & SFX</h3>
-          <p class="text-sm text-forest/85">Títulos animados, lower thirds, intros/outros y diseño de sonido para darle más nivel a tu video.</p>
+          <p class="text-sm text-forest/85">Edición dinámica con subtítulos claros, cortes rápidos y voz en off opcional.</p>
         </div>
       </div>
     </div>
@@ -386,9 +458,6 @@
         </button>
         <button id="cat-eventos" type="button" onclick="setCategory('eventos')" class="cat-btn-inactive border-2 px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-colors inline-flex items-center gap-1.5">
           <i data-lucide="party-popper" class="w-4 h-4"></i> Cumpleaños & Eventos
-        </button>
-        <button id="cat-motion" type="button" onclick="setCategory('motion')" class="cat-btn-inactive border-2 px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-colors inline-flex items-center gap-1.5">
-          <i data-lucide="layers" class="w-4 h-4"></i> Motion Graphics
         </button>
       </div>
 
@@ -562,7 +631,6 @@
               <option value="Gameplay & YouTube">Gameplay & YouTube</option>
               <option value="Bodas & Aniversarios">Bodas & Aniversarios</option>
               <option value="Cumpleaños & Eventos">Cumpleaños & Eventos</option>
-              <option value="Motion Graphics & SFX">Motion Graphics & SFX</option>
             </select>
           </div>
           <div>
@@ -655,7 +723,7 @@
     </div>
 
     <button id="chat-toggle" type="button" aria-label="Abrir chat"
-            class="bg-forest text-cream border-2 border-forest hover:bg-emeraldBrand hover:text-forest transition-colors rounded-full px-4 py-3 shadow-xl inline-flex items-center gap-2 font-bold text-sm">
+            class="pulse-ring bg-forest text-cream border-2 border-forest hover:bg-emeraldBrand hover:text-forest transition-colors rounded-full px-4 py-3 shadow-xl inline-flex items-center gap-2 font-bold text-sm">
       <i data-lucide="message-square" class="w-5 h-5"></i>
       <span>¿Hablamos?</span>
     </button>
@@ -749,19 +817,6 @@
           { badge: 'Mensual', title: 'Pro', desc: 'Cobertura de edición continua para alta demanda.', price: 'A medida', sub: '12+ videos / mes', featured: false, features: ['12+ videos al mes', 'Entrega prioritaria', 'Ajustes flexibles', 'Atención directa'], cta: 'Elegir Pro' },
         ],
       },
-      motion: {
-        label: 'Motion Graphics',
-        video: [
-          { badge: 'Corto', title: 'Intro / Lower Third', desc: 'Títulos animados, cintillos o intro/outro limpio para tu canal o marca.', price: 'Desde S/ 50', sub: '~ $14 USD · Entrega con fondo o alfa', featured: false, features: ['Animación de logo, título o redes', 'Diseño de sonido (SFX) puntual', 'Entrega en alta calidad', '1 ronda de ajustes'], cta: 'Cotizar animación' },
-          { badge: 'Más pedido', title: 'Reel con Motion Graphics', desc: 'Edición vertical con subtítulos animados, íconos y gráficos dinámicos.', price: 'Desde S/ 85', sub: '~ $23 USD · 9:16 de alto impacto', featured: true, features: ['Subtítulos animados avanzados', 'Gráficos, íconos y transiciones', 'Diseño de sonido (SFX) y música', '2 rondas de ajustes'], cta: 'Cotizar reel MG' },
-          { badge: 'Completo', title: 'Video Explicativo / Promo', desc: 'Ideal para lanzamientos, anuncios o videos con apoyo visual animado.', price: 'A medida', sub: '16:9 o 9:16', featured: false, features: ['Motion graphics integrados', 'Diseño de sonido (SFX) completo', 'Voz en off opcional', 'Ajustes puntuales incluidos'], cta: 'Cotizar proyecto' },
-        ],
-        mensual: [
-          { badge: 'Mensual', title: 'Creador Visual', desc: 'Eleva tus videos semanales con animaciones y SFX.', price: 'Desde S/ 220', sub: '4 videos / mes', featured: false, features: ['4 ediciones con motion graphics', 'Títulos y subtítulos animados', 'Diseño de sonido (SFX)', '1 a 2 rondas de ajustes'], cta: 'Elegir Inicial' },
-          { badge: 'Más pedido', title: 'Marca Dinámica', desc: 'Contenido constante con identidad visual animada.', price: 'Desde S/ 390', sub: '8 videos / mes · Prioridad', featured: true, features: ['8 videos con motion graphics', 'Plantillas propias para tu marca', 'Diseño de sonido (SFX) incluido', '2 rondas de ajustes'], cta: 'Elegir Marca' },
-          { badge: 'Mensual', title: 'Estudio Pro', desc: 'Flujo continuo de edición avanzada para campañas.', price: 'A medida', sub: '12+ videos / mes', featured: false, features: ['12+ ediciones con animación', 'Prioridad en entregas', 'Ajustes flexibles', 'Atención directa'], cta: 'Elegir Pro' },
-        ],
-      },
     };
 
     let currentCategory = 'redes';
@@ -769,7 +824,7 @@
 
     function setCategory(cat) {
       currentCategory = cat;
-      ['redes', 'gameplay', 'bodas', 'eventos', 'motion'].forEach((id) => {
+      ['redes', 'gameplay', 'bodas', 'eventos'].forEach((id) => {
         const el = document.getElementById(`cat-${id}`);
         el.className = `${id === cat ? 'cat-btn-active' : 'cat-btn-inactive'} border-2 px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-colors inline-flex items-center gap-1.5`;
       });
@@ -798,7 +853,7 @@
       plansGrid.innerHTML = cards.map((c) => {
         const subject = `${catInfo.label} — ${c.title} (${isVideo ? 'Por video' : 'Mensual'})`;
         return `
-          <div class="${c.featured ? 'bg-forest text-cream shadow-xl relative' : 'bg-white text-forest'} border-2 border-forest rounded-3xl p-8 flex flex-col justify-between card-hover">
+          <div class="${c.featured ? 'bg-forest text-cream shadow-xl relative' : 'bg-white text-forest'} border-2 border-forest rounded-3xl p-8 flex flex-col justify-between card-hover pop-in">
             ${c.featured ? `<span class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-mint text-forest text-[11px] font-extrabold uppercase tracking-wider px-4 py-1 rounded-full border-2 border-forest">${c.badge}</span>` : ''}
             <div>
               ${!c.featured ? `<span class="inline-block pill-tag text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full mb-4">${c.badge}</span>` : `<span class="inline-block bg-cream/15 text-mint text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full mb-4">${catInfo.label}</span>`}
