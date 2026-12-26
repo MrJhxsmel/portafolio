@@ -62,6 +62,39 @@
     document.querySelectorAll('.reveal').forEach((el, i) => {
       el.style.transitionDelay = `${(i % 4) * 70}ms`;
     });
+
+    // Lógica del cuestionario interactivo paso a paso
+    const stepTitles = { 1: '¿Qué editamos?', 2: 'Formato y plan', 3: 'Tus datos' };
+    window.goQuizStep = function(step) {
+      document.querySelectorAll('.quiz-step').forEach((el) => {
+        el.classList.toggle('active', Number(el.dataset.step) === step);
+      });
+      document.getElementById('quiz-step-label').textContent = `Paso ${step} de 3`;
+      document.getElementById('quiz-step-title').textContent = stepTitles[step];
+      document.getElementById('quiz-progress-bar').style.width = `${(step / 3) * 100}%`;
+      if (step === 3) {
+        const cat = document.getElementById('video-type').value;
+        const fmt = document.getElementById('video-format').value;
+        document.getElementById('quiz-summary').textContent = `Selección: ${cat} · ${fmt}`;
+      }
+      lucide.createIcons();
+    };
+
+    document.querySelectorAll('[data-cat-val]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-cat-val]').forEach((b) => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        document.getElementById('video-type').value = btn.dataset.catVal;
+      });
+    });
+
+    document.querySelectorAll('[data-fmt-val]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-fmt-val]').forEach((b) => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        document.getElementById('video-format').value = btn.dataset.fmtVal;
+      });
+    });
   </script>
   <style>
     html { scroll-behavior: smooth; }
@@ -244,6 +277,30 @@
     @media (prefers-reduced-motion: reduce) {
       #chat-panel:not(.hidden), #mobile-menu:not(.hidden) { animation: none !important; }
       .card-hover { will-change: auto; }
+    }
+
+    /* Cuestionario interactivo paso a paso */
+    .quiz-option {
+      border: 2px solid rgba(11, 59, 44, 0.18);
+      background: #FFFFFF;
+      color: #0B3B2C;
+      transition: transform 0.18s ease-out, border-color 0.18s ease-out, background-color 0.18s ease-out, box-shadow 0.18s ease-out;
+    }
+    .quiz-option:hover {
+      border-color: #0B3B2C;
+      transform: translateY(-2px);
+    }
+    .quiz-option.selected {
+      border-color: #0B3B2C;
+      background: #A7F3D0;
+      box-shadow: 4px 4px 0px #0B3B2C;
+    }
+    .quiz-step {
+      display: none;
+    }
+    .quiz-step.active {
+      display: block;
+      animation: popIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
   </style>
 </head>
@@ -678,54 +735,143 @@
         </h2>
       </div>
 
-      <form id="contact-form" class="bg-cream text-forest rounded-3xl p-6 md:p-8 shadow-xl mb-10">
-        <div class="grid sm:grid-cols-2 gap-4 mb-4">
-          <div>
-            <label for="client-name" class="block text-xs font-extrabold uppercase tracking-wider mb-1.5">Tu nombre</label>
-            <input id="client-name" name="name" type="text" required placeholder="Ej: Carlos"
+      <form id="contact-form" class="bg-cream text-forest rounded-3xl p-6 md:p-8 shadow-xl mb-10 border-2 border-forest/15">
+        <!-- Indicador de progreso -->
+        <div class="mb-6">
+          <div class="flex items-center justify-between text-xs font-extrabold uppercase tracking-wider text-forest/70 mb-2">
+            <span id="quiz-step-label">Paso 1 de 3</span>
+            <span id="quiz-step-title" class="text-emeraldBrand">¿Qué editamos?</span>
+          </div>
+          <div class="h-2 w-full bg-forest/10 rounded-full overflow-hidden">
+            <div id="quiz-progress-bar" class="h-full bg-emeraldBrand rounded-full transition-all duration-300" style="width: 33%;"></div>
+          </div>
+        </div>
+
+        <!-- Campos ocultos que guardan la selección -->
+        <input id="video-type" name="category" type="hidden" value="TikTok / Reels / Marcas" />
+        <input id="video-format" name="format" type="hidden" value="Por video — Vertical (9:16)" />
+
+        <!-- Paso 1: Categoría -->
+        <div class="quiz-step active" data-step="1">
+          <p class="font-display font-extrabold text-xl md:text-2xl mb-4">¿Qué tipo de video tienes en mente?</p>
+          <div class="grid sm:grid-cols-2 gap-3 mb-6">
+            <button type="button" data-cat-val="TikTok / Reels / Marcas" class="quiz-option selected rounded-2xl p-4 text-left flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-forest text-mint flex items-center justify-center shrink-0">
+                <i data-lucide="smartphone" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <p class="font-display font-extrabold text-sm">TikTok / Reels / Marcas</p>
+                <p class="text-[11px] opacity-75">Contenido ágil para redes</p>
+              </div>
+            </button>
+
+            <button type="button" data-cat-val="Gameplay & YouTube" class="quiz-option rounded-2xl p-4 text-left flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-forest text-mint flex items-center justify-center shrink-0">
+                <i data-lucide="gamepad-2" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <p class="font-display font-extrabold text-sm">Gameplay & YouTube</p>
+                <p class="text-[11px] opacity-75">Highlights, montajes y clips</p>
+              </div>
+            </button>
+
+            <button type="button" data-cat-val="Bodas & Aniversarios" class="quiz-option rounded-2xl p-4 text-left flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-forest text-mint flex items-center justify-center shrink-0">
+                <i data-lucide="heart" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <p class="font-display font-extrabold text-sm">Bodas & Aniversarios</p>
+                <p class="text-[11px] opacity-75">Resúmenes emotivos</p>
+              </div>
+            </button>
+
+            <button type="button" data-cat-val="Cumpleaños & Eventos" class="quiz-option rounded-2xl p-4 text-left flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-forest text-mint flex items-center justify-center shrink-0">
+                <i data-lucide="party-popper" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <p class="font-display font-extrabold text-sm">Cumpleaños & Eventos</p>
+                <p class="text-[11px] opacity-75">Fiestas, viajes y recuerdos</p>
+              </div>
+            </button>
+          </div>
+          <div class="flex justify-end">
+            <button type="button" onclick="goQuizStep(2)" class="bg-forest text-cream font-bold px-6 py-3 rounded-full hover:bg-emeraldBrand hover:text-forest transition-colors inline-flex items-center gap-2">
+              Siguiente <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Paso 2: Modalidad y Formato -->
+        <div class="quiz-step" data-step="2">
+          <p class="font-display font-extrabold text-xl md:text-2xl mb-4">¿Cómo y en qué formato lo necesitas?</p>
+          <div class="grid sm:grid-cols-2 gap-3 mb-6">
+            <button type="button" data-fmt-val="Por video — Vertical (9:16)" class="quiz-option selected rounded-2xl p-4 text-left">
+              <p class="font-display font-extrabold text-sm">Por video · Vertical (9:16)</p>
+              <p class="text-[11px] opacity-75 mt-0.5">Ideal para TikTok, Reels y Shorts</p>
+            </button>
+            <button type="button" data-fmt-val="Por video — Horizontal (16:9)" class="quiz-option rounded-2xl p-4 text-left">
+              <p class="font-display font-extrabold text-sm">Por video · Horizontal (16:9)</p>
+              <p class="text-[11px] opacity-75 mt-0.5">Ideal para YouTube y Bodas</p>
+            </button>
+            <button type="button" data-fmt-val="Plan Mensual — Vertical (9:16)" class="quiz-option rounded-2xl p-4 text-left">
+              <p class="font-display font-extrabold text-sm">Mensual · Vertical (9:16)</p>
+              <p class="text-[11px] opacity-75 mt-0.5">Constancia semanal con ahorro</p>
+            </button>
+            <button type="button" data-fmt-val="Ambos formatos (9:16 + 16:9)" class="quiz-option rounded-2xl p-4 text-left">
+              <p class="font-display font-extrabold text-sm">Ambos formatos</p>
+              <p class="text-[11px] opacity-75 mt-0.5">Video largo + clips verticales</p>
+            </button>
+          </div>
+          <div class="flex items-center justify-between gap-3">
+            <button type="button" onclick="goQuizStep(1)" class="border-2 border-forest/25 text-forest font-bold px-5 py-2.5 rounded-full hover:border-forest transition-colors inline-flex items-center gap-1.5">
+              <i data-lucide="arrow-left" class="w-4 h-4"></i> Atrás
+            </button>
+            <button type="button" onclick="goQuizStep(3)" class="bg-forest text-cream font-bold px-6 py-3 rounded-full hover:bg-emeraldBrand hover:text-forest transition-colors inline-flex items-center gap-2">
+              Siguiente <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Paso 3: Datos y enlace -->
+        <div class="quiz-step" data-step="3">
+          <p class="font-display font-extrabold text-xl md:text-2xl mb-1">¡Casi listo! ¿A dónde te respondo?</p>
+          <p id="quiz-summary" class="text-xs font-bold text-emeraldBrand mb-4"></p>
+
+          <div class="grid sm:grid-cols-2 gap-4 mb-4">
+            <div>
+              <label for="client-name" class="block text-xs font-extrabold uppercase tracking-wider mb-1.5">Tu nombre</label>
+              <input id="client-name" name="name" type="text" required placeholder="Ej: Carlos"
+                     class="w-full rounded-xl border-2 border-forest/20 bg-white px-4 py-2.5 text-sm focus:border-emeraldBrand focus:outline-none" />
+            </div>
+            <div>
+              <label for="client-email" class="block text-xs font-extrabold uppercase tracking-wider mb-1.5">Tu correo</label>
+              <input id="client-email" name="email" type="email" required placeholder="Ej: tu@correo.com"
+                     class="w-full rounded-xl border-2 border-forest/20 bg-white px-4 py-2.5 text-sm focus:border-emeraldBrand focus:outline-none" />
+            </div>
+          </div>
+
+          <div class="mb-2">
+            <label for="video-note" class="block text-xs font-extrabold uppercase tracking-wider mb-1.5">Cuéntame tu idea o pega tu enlace de Drive / WeTransfer (opcional)</label>
+            <input id="video-note" name="message" type="text" placeholder="Ej: Tengo 30 mins de gameplay — https://drive.google.com/..."
                    class="w-full rounded-xl border-2 border-forest/20 bg-white px-4 py-2.5 text-sm focus:border-emeraldBrand focus:outline-none" />
           </div>
-          <div>
-            <label for="client-email" class="block text-xs font-extrabold uppercase tracking-wider mb-1.5">Tu correo</label>
-            <input id="client-email" name="email" type="email" required placeholder="Ej: tu@correo.com"
-                   class="w-full rounded-xl border-2 border-forest/20 bg-white px-4 py-2.5 text-sm focus:border-emeraldBrand focus:outline-none" />
+          <p class="text-[11px] text-forest/65 mb-5 flex items-center gap-1.5">
+            <i data-lucide="folder-up" class="w-3.5 h-3.5 shrink-0"></i>
+            Tip: Sube tus clips a Google Drive o WeTransfer y pega el enlace arriba.
+          </p>
+
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <button type="button" onclick="goQuizStep(2)" class="border-2 border-forest/25 text-forest font-bold px-5 py-2.5 rounded-full hover:border-forest transition-colors inline-flex items-center gap-1.5">
+              <i data-lucide="arrow-left" class="w-4 h-4"></i> Atrás
+            </button>
+            <button id="submit-btn" type="submit"
+                    class="flex-1 sm:flex-initial bg-forest text-cream font-bold px-7 py-3 rounded-full hover:bg-emeraldBrand hover:text-forest transition-colors inline-flex items-center justify-center gap-2">
+              <i data-lucide="send" class="w-4 h-4"></i> <span id="submit-text">Enviar a mrjhxsmel@gmail.com</span>
+            </button>
           </div>
+          <p id="form-status" class="text-center text-xs font-bold mt-3 hidden"></p>
         </div>
-        <div class="grid sm:grid-cols-2 gap-4 mb-4">
-          <div>
-            <label for="video-type" class="block text-xs font-extrabold uppercase tracking-wider mb-1.5">Categoría</label>
-            <select id="video-type" name="category" class="w-full rounded-xl border-2 border-forest/20 bg-white px-4 py-2.5 text-sm font-semibold focus:border-emeraldBrand focus:outline-none">
-              <option value="TikTok / Reels / Marcas">TikTok / Reels / Marcas</option>
-              <option value="Gameplay & YouTube">Gameplay & YouTube</option>
-              <option value="Bodas & Aniversarios">Bodas & Aniversarios</option>
-              <option value="Cumpleaños & Eventos">Cumpleaños & Eventos</option>
-            </select>
-          </div>
-          <div>
-            <label for="video-format" class="block text-xs font-extrabold uppercase tracking-wider mb-1.5">Modalidad / Formato</label>
-            <select id="video-format" name="format" class="w-full rounded-xl border-2 border-forest/20 bg-white px-4 py-2.5 text-sm font-semibold focus:border-emeraldBrand focus:outline-none">
-              <option value="Por video — Vertical (9:16)">Por video — Vertical (9:16)</option>
-              <option value="Por video — Horizontal (16:9)">Por video — Horizontal (16:9)</option>
-              <option value="Plan Mensual — Vertical (9:16)">Plan Mensual — Vertical (9:16)</option>
-              <option value="Plan Mensual — Horizontal (16:9)">Plan Mensual — Horizontal (16:9)</option>
-              <option value="Ambos formatos">Ambos formatos</option>
-            </select>
-          </div>
-        </div>
-        <div class="mb-2">
-          <label for="video-note" class="block text-xs font-extrabold uppercase tracking-wider mb-1.5">Cuéntame tu idea o pega tu enlace de Drive / WeTransfer (opcional)</label>
-          <input id="video-note" name="message" type="text" placeholder="Ej: Tengo 30 mins de gameplay — https://drive.google.com/..."
-                 class="w-full rounded-xl border-2 border-forest/20 bg-white px-4 py-2.5 text-sm focus:border-emeraldBrand focus:outline-none" />
-        </div>
-        <p class="text-[11px] text-forest/65 mb-4 flex items-center gap-1.5">
-          <i data-lucide="folder-up" class="w-3.5 h-3.5 shrink-0"></i>
-          Tip: Si ya tienes tus clips listos, súbelos a Google Drive o WeTransfer y pega el enlace arriba.
-        </p>
-        <button id="submit-btn" type="submit"
-                class="w-full bg-forest text-cream font-bold py-3.5 rounded-full hover:bg-emeraldBrand hover:text-forest transition-colors inline-flex items-center justify-center gap-2">
-          <i data-lucide="send" class="w-4 h-4"></i> <span id="submit-text">Enviar mensaje a mrjhxsmel@gmail.com</span>
-        </button>
-        <p id="form-status" class="text-center text-xs font-bold mt-3 hidden"></p>
       </form>
 
       <div class="flex flex-wrap justify-center gap-3 mb-10">
