@@ -42,12 +42,20 @@
       },
     };
 
-    // Barra de progreso de scroll
+    // Barra de progreso de scroll optimizada con requestAnimationFrame
     const scrollBar = document.getElementById('scroll-progress');
+    let ticking = false;
     window.addEventListener('scroll', () => {
-      const h = document.documentElement;
-      const scrolled = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
-      if (scrollBar) scrollBar.style.width = `${Math.min(100, Math.max(0, scrolled))}%`;
+      if (!ticking && scrollBar) {
+        window.requestAnimationFrame(() => {
+          const h = document.documentElement;
+          const max = h.scrollHeight - h.clientHeight;
+          const pct = max > 0 ? (h.scrollTop / max) * 100 : 0;
+          scrollBar.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+          ticking = false;
+        });
+        ticking = true;
+      }
     }, { passive: true });
 
     // Stagger automático en elementos .reveal
@@ -176,6 +184,66 @@
     @media (prefers-reduced-motion: reduce) {
       .float-soft, .pulse-ring, .pop-in { animation: none !important; }
       .btn-shimmer::after { display: none; }
+    }
+
+    /* Textura editorial ultra ligera (CSS puro, 0 KB de imágenes) */
+    body {
+      background-image: radial-gradient(rgba(11, 59, 44, 0.065) 1px, transparent 1px);
+      background-size: 26px 26px;
+    }
+
+    /* Sombra sólida editorial ligera (acelerada y sin blur pesado) */
+    .card-hover {
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    .card-hover:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: 6px 6px 0px #0B3B2C;
+    }
+    .card-hover:active {
+      transform: translate(0, 0);
+      box-shadow: 2px 2px 0px #0B3B2C;
+    }
+
+    /* Panel de chat con entrada suave */
+    @keyframes panelIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    #chat-panel:not(.hidden) {
+      animation: panelIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+      transform-origin: bottom right;
+    }
+
+    /* Menú móvil con entrada suave */
+    #mobile-menu:not(.hidden) {
+      animation: panelIn 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+      transform-origin: top center;
+    }
+
+    /* Subrayado animado en enlaces del navbar */
+    header nav .hidden a {
+      position: relative;
+    }
+    header nav .hidden a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -3px;
+      width: 0;
+      height: 2px;
+      background-color: #10B981;
+      transition: width 0.2s ease-out;
+    }
+    header nav .hidden a:hover::after {
+      width: 100%;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #chat-panel:not(.hidden), #mobile-menu:not(.hidden) { animation: none !important; }
+      .card-hover { will-change: auto; }
     }
   </style>
 </head>
