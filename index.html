@@ -51,7 +51,7 @@
       -webkit-font-smoothing: antialiased;
     }
     .nav-pill {
-      background: rgba(250, 247, 242, 0.96);
+      background: rgba(250, 247, 242, 0.97);
       border: 1.5px solid rgba(11, 59, 44, 0.14);
       box-shadow: 0 8px 20px -12px rgba(11, 59, 44, 0.25);
     }
@@ -75,14 +75,14 @@
       from { opacity: 0; transform: translateY(16px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    .hero-in { animation: fadeUp 0.6s ease-out both; }
+    .hero-in { animation: fadeUp 0.55s ease-out both; }
     .reveal {
       opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 0.45s ease-out, transform 0.45s ease-out;
+      transform: translateY(16px);
+      transition: opacity 0.4s ease-out, transform 0.4s ease-out;
     }
     .reveal.is-visible { opacity: 1; transform: translateY(0); }
-    .card-hover { transition: transform 0.22s ease-out, box-shadow 0.22s ease-out; }
+    .card-hover { transition: transform 0.2s ease-out, box-shadow 0.2s ease-out; }
     .card-hover:hover {
       transform: translateY(-4px);
       box-shadow: 0 14px 28px -12px rgba(11, 59, 44, 0.22);
@@ -99,9 +99,9 @@
 </head>
 <body class="font-sans selection:bg-mint selection:text-forest">
 
-  <!-- 1. Navbar flotante -->
-  <header class="fixed top-4 left-0 right-0 z-40 px-4 flex justify-center">
-    <nav class="nav-pill rounded-full px-5 py-2.5 flex items-center gap-6">
+  <!-- 1. Navbar flotante con menú móvil -->
+  <header class="fixed top-4 left-0 right-0 z-40 px-4 flex flex-col items-center">
+    <nav class="nav-pill rounded-full px-5 py-2.5 flex items-center justify-between md:justify-center gap-6 w-full max-w-2xl md:w-auto">
       <a href="#inicio" class="font-display font-extrabold text-lg tracking-tight text-forest">jhosmel</a>
       <div class="hidden md:flex items-center gap-5 text-sm font-semibold text-forest/80">
         <a href="#sobre-mi" class="hover:text-forest transition-colors">Qué edito</a>
@@ -110,10 +110,24 @@
         <a href="#planes" class="hover:text-forest transition-colors">Planes</a>
         <a href="#faq" class="hover:text-forest transition-colors">FAQ</a>
       </div>
-      <a href="#contacto" class="bg-forest text-cream text-xs md:text-sm font-bold px-4 py-2 rounded-full hover:bg-emeraldBrand hover:text-forest transition-colors">
-        Cotizar video
-      </a>
+      <div class="flex items-center gap-2">
+        <a href="#contacto" class="bg-forest text-cream text-xs md:text-sm font-bold px-4 py-2 rounded-full hover:bg-emeraldBrand hover:text-forest transition-colors">
+          Cotizar
+        </a>
+        <button id="mobile-menu-btn" type="button" aria-label="Abrir menú" class="md:hidden p-2 rounded-full hover:bg-forest/10 transition-colors">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
     </nav>
+
+    <!-- Menú desplegable móvil -->
+    <div id="mobile-menu" class="hidden md:hidden mt-2 w-full max-w-2xl nav-pill rounded-3xl p-4 flex-col gap-2 text-sm font-bold text-forest">
+      <a href="#sobre-mi" class="mobile-link px-3 py-2 rounded-xl hover:bg-mint/40">Qué edito</a>
+      <a href="#proyectos" class="mobile-link px-3 py-2 rounded-xl hover:bg-mint/40">Proyectos</a>
+      <a href="#servicios" class="mobile-link px-3 py-2 rounded-xl hover:bg-mint/40">Servicios</a>
+      <a href="#planes" class="mobile-link px-3 py-2 rounded-xl hover:bg-mint/40">Planes</a>
+      <a href="#faq" class="mobile-link px-3 py-2 rounded-xl hover:bg-mint/40">FAQ</a>
+    </div>
   </header>
 
   <!-- 2. Hero Editorial -->
@@ -148,7 +162,7 @@
     </div>
   </section>
 
-  <!-- 2.5 Franja de confianza / Garantía simple -->
+  <!-- 2.5 Franja de confianza -->
   <section class="px-4 max-w-5xl mx-auto pb-10 reveal">
     <div class="grid sm:grid-cols-3 gap-4 bg-white border-2 border-forest rounded-3xl p-5 shadow-sm">
       <div class="flex items-center gap-3">
@@ -287,7 +301,7 @@
       <span class="text-xs font-extrabold uppercase tracking-widest text-emeraldBrand">Portafolio real</span>
       <h2 class="font-display font-extrabold text-3xl md:text-5xl mt-1">Mis ediciones publicadas</h2>
       <p class="text-forest/75 mt-2 max-w-lg text-sm md:text-base">
-        Aquí tienes dos trabajos reales publicados en TikTok para <strong>@jcar_autoboutique</strong>. Haz clic en cualquiera para verlo directamente.
+        Aquí tienes dos trabajos reales publicados para <strong>@jcar_autoboutique</strong>. Haz clic en cualquiera para verlo directamente.
       </p>
     </div>
 
@@ -338,7 +352,7 @@
     </div>
   </section>
 
-  <!-- 7. Planes por CATEGORÍA + Switch (Por video / Mensual) + Precios referenciales + Ventajas y Desventajas -->
+  <!-- 7. Planes por CATEGORÍA + Switch (Por video / Mensual) + Ventajas y Desventajas -->
   <section id="planes" class="py-20 px-4 max-w-6xl mx-auto">
     <div class="text-center max-w-2xl mx-auto mb-8 reveal">
       <span class="text-xs font-extrabold uppercase tracking-widest text-emeraldBrand">Planes por categoría</span>
@@ -347,7 +361,6 @@
         Precios referenciales (pueden variar según duración y complejidad). Selecciona tu categoría y cambia entre <strong>Por video</strong> y <strong>Mensual</strong>.
       </p>
 
-      <!-- Selector de Categorías -->
       <div class="flex flex-wrap justify-center gap-2 mt-7" role="tablist" aria-label="Categorías de edición">
         <button id="cat-redes" type="button" onclick="setCategory('redes')" class="cat-btn-active border-2 px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-colors inline-flex items-center gap-1.5">
           <i data-lucide="smartphone" class="w-4 h-4"></i> TikTok / Reels / Marcas
@@ -363,7 +376,6 @@
         </button>
       </div>
 
-      <!-- Switch interactivo Por video / Mensual -->
       <div class="inline-flex items-center p-1.5 rounded-full border-2 border-forest bg-white mt-5 shadow-sm" role="tablist" aria-label="Modalidad de planes">
         <button id="toggle-video" type="button" onclick="setPlanMode('video')" role="tab" aria-selected="true"
                 class="plan-btn-active px-6 py-2.5 rounded-full text-sm font-bold transition-colors">
@@ -520,6 +532,10 @@
                 class="border border-cream/30 text-cream font-bold px-6 py-3 rounded-full hover:bg-cream/10 transition-colors inline-flex items-center gap-2">
           <i data-lucide="copy" class="w-4 h-4"></i> <span id="copy-email-text">Copiar correo</span>
         </button>
+        <button id="copy-site-btn" data-url="https://mrjhxsmel.github.io/portafolio/"
+                class="border border-cream/30 text-cream font-bold px-6 py-3 rounded-full hover:bg-cream/10 transition-colors inline-flex items-center gap-2">
+          <i data-lucide="share-2" class="w-4 h-4"></i> <span id="copy-site-text">Copiar enlace</span>
+        </button>
       </div>
 
       <div class="text-center font-display font-black text-6xl sm:text-8xl md:text-[9rem] leading-none tracking-tighter text-cream/10 select-none">
@@ -555,6 +571,7 @@
           <button type="button" onclick="quickReply('precios')" class="text-[11px] font-bold bg-mint/60 hover:bg-mint text-forest px-2.5 py-1 rounded-full transition-colors">¿Cuánto cuesta?</button>
           <button type="button" onclick="quickReply('envio')" class="text-[11px] font-bold bg-mint/60 hover:bg-mint text-forest px-2.5 py-1 rounded-full transition-colors">¿Cómo envío clips?</button>
           <button type="button" onclick="quickReply('tipos')" class="text-[11px] font-bold bg-mint/60 hover:bg-mint text-forest px-2.5 py-1 rounded-full transition-colors">¿Bodas o gameplay?</button>
+          <button type="button" onclick="quickReply('planes')" class="text-[11px] font-bold bg-mint/60 hover:bg-mint text-forest px-2.5 py-1 rounded-full transition-colors">Ir a Planes</button>
         </div>
       </div>
 
@@ -578,6 +595,20 @@
   <script>
     // Si obtienes tu Access Key gratis en https://web3forms.com con mrjhxsmel@gmail.com, pégala aquí:
     const WEB3FORMS_ACCESS_KEY = '';
+
+    // Menú móvil
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+      mobileMenu.classList.toggle('flex');
+    });
+    document.querySelectorAll('.mobile-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        mobileMenu.classList.remove('flex');
+      });
+    });
 
     const projects = [
       {
@@ -901,6 +932,9 @@
       } else if (topic === 'tipos') {
         appendChatMsg('¿Editas bodas o gameplay?', true);
         appendChatMsg('¡Sí! Edito gameplay (16:9 y 9:16), TikTok/Reels para negocios, bodas, aniversarios, cumpleaños y eventos.');
+      } else if (topic === 'planes') {
+        chatPanel.classList.add('hidden');
+        document.getElementById('planes').scrollIntoView({ behavior: 'smooth' });
       }
     };
 
@@ -936,12 +970,23 @@
       }
     });
 
+    // Copiar correo
     const copyBtn = document.getElementById('copy-email-btn');
     const copyText = document.getElementById('copy-email-text');
     copyBtn.addEventListener('click', () => {
       navigator.clipboard.writeText(copyBtn.dataset.email).then(() => {
         copyText.textContent = '¡Copiado!';
         setTimeout(() => (copyText.textContent = 'Copiar correo'), 2000);
+      });
+    });
+
+    // Copiar enlace del portafolio
+    const copySiteBtn = document.getElementById('copy-site-btn');
+    const copySiteText = document.getElementById('copy-site-text');
+    copySiteBtn.addEventListener('click', () => {
+      navigator.clipboard.writeText(copySiteBtn.dataset.url).then(() => {
+        copySiteText.textContent = '¡Enlace copiado!';
+        setTimeout(() => (copySiteText.textContent = 'Copiar enlace'), 2000);
       });
     });
 
