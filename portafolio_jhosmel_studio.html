@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>jhosmel | Editor de Video</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            display: ['Outfit', 'sans-serif'],
+          },
+          colors: {
+            forest: '#0B3B2C',
+            cream: '#FAF7F2',
+            mint: '#A7F3D0',
+            emeraldBrand: '#10B981',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #FAF7F2;
+      color: #0B3B2C;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .nav-pill {
+      background: rgba(250, 247, 242, 0.96);
+      border: 1.5px solid rgba(11, 59, 44, 0.14);
+      box-shadow: 0 8px 20px -12px rgba(11, 59, 44, 0.25);
+    }
+
+    .pill-tag {
+      border: 1.5px solid #0B3B2C;
+      background: #FAF7F2;
+    }
+
+    .marquee-wrap {
+      overflow: hidden;
+      display: flex;
+      user-select: none;
+    }
+    .marquee-track {
+      display: flex;
+      white-space: nowrap;
+      animation: marquee 28s linear infinite;
+    }
+    .marquee-wrap:hover .marquee-track {
+      animation-play-state: paused;
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .spin-slow {
+      animation: spinSlow 24s linear infinite;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hero-in {
+      animation: fadeUp 0.6s ease-out both;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.45s ease-out, transform 0.45s ease-out;
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .card-hover {
+      transition: transform 0.22s ease-out, box-shadow 0.22s ease-out;
+    }
+    .card-hover:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 28px -12px rgba(11, 59, 44, 0.22);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .spin-slow, .marquee-track, .hero-in { animation: none !important; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+  </style>
+</head>
+<body class="font-sans selection:bg-mint selection:text-forest">
+
+  <!-- 1. Navbar flotante -->
+  <header class="fixed top-4 left-0 right-0 z-40 px-4 flex justify-center">
+    <nav class="nav-pill rounded-full px-5 py-2.5 flex items-center gap-6">
+      <a href="#inicio" class="font-display font-extrabold text-lg tracking-tight text-forest">jhosmel</a>
+      <div class="hidden md:flex items-center gap-5 text-sm font-semibold text-forest/80">
+        <a href="#sobre-mi" class="hover:text-forest transition-colors">Sobre mí</a>
+        <a href="#proyectos" class="hover:text-forest transition-colors">Proyectos</a>
+        <a href="#servicios" class="hover:text-forest transition-colors">Servicios</a>
+        <a href="#faq" class="hover:text-forest transition-colors">FAQ</a>
+      </div>
+      <a href="#contacto" class="bg-forest text-cream text-xs md:text-sm font-bold px-4 py-2 rounded-full hover:bg-emeraldBrand hover:text-forest transition-colors">
+        Hablemos
+      </a>
+    </nav>
+  </header>
+
+  <!-- 2. Hero Editorial -->
+  <section id="inicio" class="relative pt-32 pb-20 px-4 max-w-6xl mx-auto text-center">
+    <svg class="w-10 h-10 text-emeraldBrand spin-slow absolute top-28 left-8 md:left-20 opacity-90 pointer-events-none" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 0L14.8 9.2L24 12L14.8 14.8L12 24L9.2 14.8L0 12L9.2 9.2L12 0Z"/>
+    </svg>
+    <svg class="w-7 h-7 text-forest spin-slow absolute bottom-24 right-8 md:right-24 opacity-80 pointer-events-none" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 0L14.8 9.2L24 12L14.8 14.8L12 24L9.2 14.8L0 12L9.2 9.2L12 0Z"/>
+    </svg>
+
+    <div class="hero-in inline-flex items-center gap-2 pill-tag px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider mb-6">
+      <span class="w-2 h-2 rounded-full bg-emeraldBrand"></span>
+      Disponible para nuevos videos
+    </div>
+
+    <h1 class="hero-in font-display font-black text-6xl sm:text-8xl md:text-[9.5rem] leading-[0.88] tracking-tighter text-forest select-none" style="animation-delay: 0.08s;">
+      jhosmel
+    </h1>
+
+    <p class="hero-in mt-6 max-w-xl mx-auto text-base md:text-lg text-forest/80 font-medium" style="animation-delay: 0.14s;">
+      Edición de video dinámica para TikTok, Reels y marcas que quieren retener desde el primer segundo.
+    </p>
+
+    <div class="hero-in mt-8 flex flex-wrap justify-center gap-3" style="animation-delay: 0.2s;">
+      <a href="#proyectos" class="bg-forest text-cream font-bold px-6 py-3 rounded-full hover:bg-emeraldBrand hover:text-forest transition-colors inline-flex items-center gap-2">
+        Ver trabajos reales <i data-lucide="arrow-down" class="w-4 h-4"></i>
+      </a>
+      <a href="#contacto" class="pill-tag font-bold px-6 py-3 rounded-full hover:bg-mint transition-colors inline-flex items-center gap-2">
+        Envíame tu video <i data-lucide="send" class="w-4 h-4"></i>
+      </a>
+    </div>
+  </section>
+
+  <!-- 3. Sobre mí -->
+  <section id="sobre-mi" class="py-16 px-4 max-w-6xl mx-auto">
+    <div class="grid md:grid-cols-12 gap-8 items-center">
+      <div class="md:col-span-7 space-y-5 reveal">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-emeraldBrand">Sobre mí</span>
+        <h2 class="font-display font-extrabold text-3xl md:text-5xl leading-tight">
+          Hola, soy Jhosmel. Convierto tus clips crudos en contenido listo para publicar.
+        </h2>
+        <p class="text-forest/80 text-base md:text-lg leading-relaxed">
+          Trabajo de forma directa, relajada y 100% online. Edito con ritmo ágil, subtítulos claros y cortes limpios pensados para redes sociales. Si algún proyecto lo requiere, también puedo añadir voz en off de forma opcional.
+        </p>
+        <div class="flex flex-wrap gap-2 pt-2">
+          <span class="pill-tag px-3.5 py-1.5 rounded-full text-xs font-bold">TikTok & Reels</span>
+          <span class="pill-tag px-3.5 py-1.5 rounded-full text-xs font-bold">Edición dinámica</span>
+          <span class="pill-tag px-3.5 py-1.5 rounded-full text-xs font-bold">Subtítulos claros</span>
+          <span class="pill-tag px-3.5 py-1.5 rounded-full text-xs font-bold">100% Remoto</span>
+        </div>
+      </div>
+
+      <div class="md:col-span-5 reveal">
+        <div class="bg-forest text-cream rounded-3xl p-8 shadow-xl card-hover">
+          <p class="text-mint text-xs font-bold uppercase tracking-widest mb-3">Mi enfoque</p>
+          <p class="font-display text-2xl md:text-3xl font-bold leading-snug mb-6">
+            "Sin vueltas ni procesos eternos: me mandas tus clips y te lo devuelvo listo para subir."
+          </p>
+          <div class="flex items-center justify-between text-xs text-cream/70 border-t border-cream/15 pt-4">
+            <span>Trabajo 100% online</span>
+            <span class="font-bold text-mint">Respuesta rápida</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Marquee ligero -->
+  <div class="bg-mint border-y-2 border-forest py-3.5 my-10 marquee-wrap">
+    <div class="marquee-track font-display font-extrabold text-sm md:text-base tracking-wider uppercase text-forest">
+      <span class="mx-6">★ EDICIÓN VERTICAL 9:16</span>
+      <span class="mx-6">★ TIKTOK & REELS</span>
+      <span class="mx-6">★ SUBTÍTULOS DINÁMICOS</span>
+      <span class="mx-6">★ CORTES LIMPIOS</span>
+      <span class="mx-6">★ ENTREGA ÁGIL</span>
+      <span class="mx-6">★ EDICIÓN VERTICAL 9:16</span>
+      <span class="mx-6">★ TIKTOK & REELS</span>
+      <span class="mx-6">★ SUBTÍTULOS DINÁMICOS</span>
+      <span class="mx-6">★ CORTES LIMPIOS</span>
+      <span class="mx-6">★ ENTREGA ÁGIL</span>
+      <span class="mx-6">★ EDICIÓN VERTICAL 9:16</span>
+      <span class="mx-6">★ TIKTOK & REELS</span>
+      <span class="mx-6">★ SUBTÍTULOS DINÁMICOS</span>
+      <span class="mx-6">★ CORTES LIMPIOS</span>
+      <span class="mx-6">★ ENTREGA ÁGIL</span>
+    </div>
+  </div>
+
+  <!-- 5. Proyectos (ENLACES DIRECTOS ESTABLES SIN IFRAME ROTO) -->
+  <section id="proyectos" class="py-16 px-4 max-w-6xl mx-auto">
+    <div class="mb-10 reveal">
+      <span class="text-xs font-extrabold uppercase tracking-widest text-emeraldBrand">Portafolio real</span>
+      <h2 class="font-display font-extrabold text-3xl md:text-5xl mt-1">Videos verticales (9:16)</h2>
+      <p class="text-forest/75 mt-2 max-w-lg text-sm md:text-base">
+        Mis dos ediciones publicadas en TikTok para <strong>@jcar_autoboutique</strong>. Haz clic en cualquiera para abrirlo directamente en TikTok sin tirones ni bloqueos.
+      </p>
+    </div>
+
+    <div id="projects-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </section>
+
+  <!-- 6. Servicios -->
+  <section id="servicios" class="py-16 px-4 bg-forest text-cream">
+    <div class="max-w-6xl mx-auto">
+      <div class="reveal">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-mint">Servicios</span>
+        <h2 class="font-display font-extrabold text-3xl md:text-5xl mt-1 mb-10">¿En qué te puedo ayudar?</h2>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="bg-cream text-forest rounded-3xl p-6 card-hover reveal">
+          <div class="w-10 h-10 rounded-xl bg-mint flex items-center justify-center mb-4">
+            <i data-lucide="smartphone" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-display font-extrabold text-xl mb-2">TikTok / Reels</h3>
+          <p class="text-sm text-forest/75">Edición vertical dinámica, cortes precisos, música y subtítulos pensados para retención.</p>
+        </div>
+
+        <div class="bg-cream text-forest rounded-3xl p-6 card-hover reveal">
+          <div class="w-10 h-10 rounded-xl bg-mint flex items-center justify-center mb-4">
+            <i data-lucide="scissors" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-display font-extrabold text-xl mb-2">Edición ágil</h3>
+          <p class="text-sm text-forest/75">Ritmo fluido y estructura clara para que tu mensaje conecte desde el primer segundo.</p>
+        </div>
+
+        <div class="bg-cream text-forest rounded-3xl p-6 card-hover reveal">
+          <div class="w-10 h-10 rounded-xl bg-mint flex items-center justify-center mb-4">
+            <i data-lucide="store" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-display font-extrabold text-xl mb-2">Marcas y Negocios</h3>
+          <p class="text-sm text-forest/75">Videos promocionales de productos, autos, tiendas y servicios listos para redes sociales.</p>
+        </div>
+
+        <div class="bg-mint text-forest rounded-3xl p-6 card-hover reveal">
+          <div class="w-10 h-10 rounded-xl bg-forest text-mint flex items-center justify-center mb-4">
+            <i data-lucide="sparkles" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-display font-extrabold text-xl mb-2">Para portafolio</h3>
+          <p class="text-sm text-forest/85">Estoy sumando nuevos trabajos reales. Escríbeme si tienes clips acumulados y coordinamos.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. ¿Cómo trabajo? -->
+  <section class="py-16 px-4 max-w-6xl mx-auto">
+    <div class="reveal">
+      <span class="text-xs font-extrabold uppercase tracking-widest text-emeraldBrand">Proceso simple</span>
+      <h2 class="font-display font-extrabold text-3xl md:text-5xl mt-1 mb-10">¿Cómo trabajo?</h2>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="border-2 border-forest rounded-3xl p-6 bg-white/70 card-hover reveal">
+        <span class="font-display font-black text-3xl text-emeraldBrand">01</span>
+        <h3 class="font-bold text-lg mt-2 mb-1">Me pasas tus clips</h3>
+        <p class="text-sm text-forest/75">Por Drive, WhatsApp o el enlace que te quede más cómodo.</p>
+      </div>
+      <div class="border-2 border-forest rounded-3xl p-6 bg-white/70 card-hover reveal">
+        <span class="font-display font-black text-3xl text-emeraldBrand">02</span>
+        <h3 class="font-bold text-lg mt-2 mb-1">Definimos el estilo</h3>
+        <p class="text-sm text-forest/75">Me cuentas si quieres humor, ritmo rápido, subtítulos o algún detalle extra.</p>
+      </div>
+      <div class="border-2 border-forest rounded-3xl p-6 bg-white/70 card-hover reveal">
+        <span class="font-display font-black text-3xl text-emeraldBrand">03</span>
+        <h3 class="font-bold text-lg mt-2 mb-1">Edición y revisión</h3>
+        <p class="text-sm text-forest/75">Armo el video y ajustamos cualquier detalle puntual si hace falta.</p>
+      </div>
+      <div class="border-2 border-forest rounded-3xl p-6 bg-mint/40 card-hover reveal">
+        <span class="font-display font-black text-3xl text-forest">04</span>
+        <h3 class="font-bold text-lg mt-2 mb-1">Listo para subir</h3>
+        <p class="text-sm text-forest/80">Te entrego el archivo final optimizado en 9:16 para TikTok o Reels.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. FAQ -->
+  <section id="faq" class="py-12 px-4 max-w-3xl mx-auto reveal">
+    <h2 class="font-display font-extrabold text-3xl md:text-4xl text-center mb-8">Preguntas frecuentes</h2>
+    <div class="space-y-3">
+      <details class="group border-2 border-forest rounded-2xl p-5 bg-white/80">
+        <summary class="font-bold cursor-pointer list-none flex justify-between items-center">
+          ¿Qué tipo de videos editas?
+          <i data-lucide="plus" class="w-4 h-4 transition-transform duration-200 group-open:rotate-45"></i>
+        </summary>
+        <p class="text-sm text-forest/75 mt-3">Contenido vertical para TikTok, Reels y Shorts: tiendas, productos, creadores y videos promocionales.</p>
+      </details>
+      <details class="group border-2 border-forest rounded-2xl p-5 bg-white/80">
+        <summary class="font-bold cursor-pointer list-none flex justify-between items-center">
+          ¿Tengo que salir a cámara?
+          <i data-lucide="plus" class="w-4 h-4 transition-transform duration-200 group-open:rotate-45"></i>
+        </summary>
+        <p class="text-sm text-forest/75 mt-3">No es necesario. Podemos trabajar solo con tus clips de producto o ambiente, texto dinámico y, si hace falta, voz en off opcional.</p>
+      </details>
+      <details class="group border-2 border-forest rounded-2xl p-5 bg-white/80">
+        <summary class="font-bold cursor-pointer list-none flex justify-between items-center">
+          ¿Puedo enviarte material para que armes mi video y sumarlo al portafolio?
+          <i data-lucide="plus" class="w-4 h-4 transition-transform duration-200 group-open:rotate-45"></i>
+        </summary>
+        <p class="text-sm text-forest/75 mt-3">¡Sí! Actualmente tengo espacio disponible en mi portafolio para nuevos videos reales. Escríbeme y lo coordinamos.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- 9. Footer / Contacto -->
+  <footer id="contacto" class="mt-16 bg-forest text-cream pt-16 pb-8 px-4 rounded-t-[2.5rem]">
+    <div class="max-w-5xl mx-auto text-center reveal">
+      <p class="text-mint text-xs font-extrabold uppercase tracking-widest mb-3">¿Tienes clips sin editar?</p>
+      <h2 class="font-display font-extrabold text-3xl md:text-5xl mb-6">
+        Hagamos tu próximo video.
+      </h2>
+
+      <div class="flex flex-wrap justify-center gap-3 mb-10">
+        <a href="https://wa.me/51954360101?text=Hola%20Jhosmel%2C%20tengo%20un%20video%20para%20editar" target="_blank" rel="noopener noreferrer"
+           class="bg-mint text-forest font-bold px-6 py-3 rounded-full hover:bg-emeraldBrand transition-colors inline-flex items-center gap-2">
+          <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp: 954 360 101
+        </a>
+        <a href="mailto:mrjhxsmel@gmail.com?subject=Quiero%20editar%20un%20video"
+           class="border border-cream/30 text-cream font-bold px-6 py-3 rounded-full hover:bg-cream/10 transition-colors inline-flex items-center gap-2">
+          <i data-lucide="mail" class="w-4 h-4"></i> mrjhxsmel@gmail.com
+        </a>
+        <button id="copy-email-btn" data-email="mrjhxsmel@gmail.com"
+                class="border border-cream/30 text-cream font-bold px-6 py-3 rounded-full hover:bg-cream/10 transition-colors inline-flex items-center gap-2">
+          <i data-lucide="copy" class="w-4 h-4"></i> <span id="copy-email-text">Copiar correo</span>
+        </button>
+      </div>
+
+      <div class="font-display font-black text-6xl sm:text-8xl md:text-[9rem] leading-none tracking-tighter text-cream/10 select-none">
+        jhosmel
+      </div>
+      <p class="text-xs text-cream/50 mt-4">© 2026 jhosmel — Edición de video.</p>
+    </div>
+  </footer>
+
+  <script>
+    const projects = [
+      {
+        id: 'jcar-1',
+        title: 'JCar Autoboutique #1',
+        category: 'TikTok · Comercial',
+        description: 'Edición vertical 9:16 lista para retener desde el primer segundo.',
+        tiktokUrl: 'https://www.tiktok.com/@jcar_autoboutique/video/7720422416723512584',
+        thumbnail: 'img/jcar-1.jpg',
+      },
+      {
+        id: 'jcar-2',
+        title: 'JCar Autoboutique #2',
+        category: 'TikTok · Comercial',
+        description: 'Edición dinámica vertical 9:16 para @jcar_autoboutique.',
+        tiktokUrl: 'https://www.tiktok.com/@jcar_autoboutique/video/7720671099201080628',
+        thumbnail: 'img/jcar-2.jpg',
+      },
+    ];
+
+    const grid = document.getElementById('projects-grid');
+
+    function renderProjects() {
+      const cardsHtml = projects.map((p, index) => `
+        <a href="${p.tiktokUrl}" target="_blank" rel="noopener noreferrer"
+           class="group bg-white border-2 border-forest rounded-3xl overflow-hidden flex flex-col justify-between shadow-sm card-hover reveal">
+          <div class="relative aspect-[9/13] bg-forest flex flex-col items-center justify-center p-6 text-center text-cream overflow-hidden">
+            <img src="${p.thumbnail}" alt="Miniatura ${p.title}" loading="lazy"
+                 onerror="this.style.display='none'"
+                 class="absolute inset-0 w-full h-full object-cover opacity-85 transition-transform duration-300 group-hover:scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-t from-forest/90 via-forest/40 to-forest/20"></div>
+            <div class="relative z-10 flex flex-col items-center">
+              <div class="w-16 h-16 rounded-full bg-mint text-forest flex items-center justify-center mb-4 transition-transform duration-200 group-hover:scale-110 shadow-lg">
+                <i data-lucide="play" class="w-7 h-7 fill-forest ml-0.5"></i>
+              </div>
+              <span class="text-xs font-bold uppercase tracking-widest text-mint mb-1">${p.category}</span>
+              <h3 class="font-display font-extrabold text-2xl">${p.title}</h3>
+              <p class="text-xs text-cream/90 mt-2 max-w-[210px]">Toca para ver en TikTok</p>
+            </div>
+            <span class="absolute top-4 right-4 z-10 text-[11px] font-bold bg-forest/80 px-3 py-1 rounded-full">
+              9:16 · #0${index + 1}
+            </span>
+          </div>
+          <div class="p-4 flex items-center justify-between bg-cream border-t-2 border-forest">
+            <span class="text-xs font-bold text-forest/80">@jcar_autoboutique</span>
+            <span class="text-xs font-extrabold text-emeraldBrand group-hover:underline inline-flex items-center gap-1">
+              Abrir en TikTok <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            </span>
+          </div>
+        </a>
+      `).join('');
+
+      const placeholderCard = `
+        <a href="#contacto" class="border-2 border-dashed border-forest/40 rounded-3xl p-8 flex flex-col items-center justify-center text-center min-h-[380px] hover:border-forest hover:bg-mint/20 card-hover reveal group">
+          <div class="w-14 h-14 rounded-full bg-mint/60 text-forest flex items-center justify-center mb-4 transition-transform duration-200 group-hover:scale-110">
+            <i data-lucide="plus" class="w-7 h-7"></i>
+          </div>
+          <h3 class="font-display font-extrabold text-2xl text-forest mb-2">Espacio disponible</h3>
+          <p class="text-sm text-forest/75 max-w-xs mb-5">
+            Tu video puede ir aquí. Envíame tus clips para editarlos y seguir llenando este portafolio.
+          </p>
+          <span class="pill-tag text-xs font-bold px-4 py-2 rounded-full transition-colors group-hover:bg-forest group-hover:text-cream">
+            Enviar mi video →
+          </span>
+        </a>
+      `;
+
+      grid.innerHTML = cardsHtml + placeholderCard;
+      lucide.createIcons();
+    }
+
+    const copyBtn = document.getElementById('copy-email-btn');
+    const copyText = document.getElementById('copy-email-text');
+    copyBtn.addEventListener('click', () => {
+      navigator.clipboard.writeText(copyBtn.dataset.email).then(() => {
+        copyText.textContent = '¡Copiado!';
+        setTimeout(() => (copyText.textContent = 'Copiar correo'), 2000);
+      });
+    });
+
+    renderProjects();
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+  </script>
+</body>
+</html>
