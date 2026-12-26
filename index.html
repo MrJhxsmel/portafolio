@@ -173,7 +173,7 @@
         </div>
         <div>
           <p class="font-display font-extrabold text-sm">Entrega puntual</p>
-          <p class="text-xs text-forest/70">Acordada antes de empezar.</p>
+          <p class="text-xs text-forest/70">Habitual: 24–72 h según duración.</p>
         </div>
       </div>
       <div class="flex items-center gap-3">
@@ -216,6 +216,7 @@
           <span class="pill-tag px-3.5 py-1.5 rounded-full text-xs font-bold">Cumpleaños & Eventos</span>
           <span class="pill-tag px-3.5 py-1.5 rounded-full text-xs font-bold">Marcas & Negocios</span>
           <span class="pill-tag px-3.5 py-1.5 rounded-full text-xs font-bold">Viajes & Recuerdos</span>
+          <span class="pill-tag px-3.5 py-1.5 rounded-full text-xs font-bold">Motion Graphics & SFX</span>
         </div>
       </div>
 
@@ -287,12 +288,14 @@
       <span class="mx-6">★ TIKTOK & REELS</span>
       <span class="mx-6">★ CUMPLEAÑOS & EVENTOS</span>
       <span class="mx-6">★ MARCAS & NEGOCIOS</span>
+      <span class="mx-6">★ MOTION GRAPHICS & SFX</span>
       <span class="mx-6">★ FORMATO 9:16 Y 16:9</span>
       <span class="mx-6">★ GAMEPLAY & HIGHLIGHTS</span>
       <span class="mx-6">★ BODAS & ANIVERSARIOS</span>
       <span class="mx-6">★ TIKTOK & REELS</span>
       <span class="mx-6">★ CUMPLEAÑOS & EVENTOS</span>
       <span class="mx-6">★ MARCAS & NEGOCIOS</span>
+      <span class="mx-6">★ MOTION GRAPHICS & SFX</span>
       <span class="mx-6">★ FORMATO 9:16 Y 16:9</span>
     </div>
   </div>
@@ -318,7 +321,7 @@
         <h2 class="font-display font-extrabold text-3xl md:text-5xl mt-1 mb-10">Edito de todo un poco</h2>
       </div>
 
-      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-5">
         <div class="bg-cream text-forest rounded-3xl p-6 card-hover reveal">
           <div class="w-10 h-10 rounded-xl bg-mint flex items-center justify-center mb-4">
             <i data-lucide="gamepad-2" class="w-5 h-5"></i>
@@ -343,12 +346,20 @@
           <p class="text-sm text-forest/75">Fiestas, graduaciones, viajes o reuniones familiares convertidos en un video fácil de compartir.</p>
         </div>
 
-        <div class="bg-mint text-forest rounded-3xl p-6 card-hover reveal">
-          <div class="w-10 h-10 rounded-xl bg-forest text-mint flex items-center justify-center mb-4">
+        <div class="bg-cream text-forest rounded-3xl p-6 card-hover reveal">
+          <div class="w-10 h-10 rounded-xl bg-mint flex items-center justify-center mb-4">
             <i data-lucide="smartphone" class="w-5 h-5"></i>
           </div>
           <h3 class="font-display font-extrabold text-xl mb-2">TikTok, Reels & Marcas</h3>
-          <p class="text-sm text-forest/85">Edición dinámica con subtítulos claros y cortes rápidos (voz en off opcional si lo necesitas).</p>
+          <p class="text-sm text-forest/75">Edición dinámica con subtítulos claros, cortes rápidos y voz en off opcional.</p>
+        </div>
+
+        <div class="bg-mint text-forest rounded-3xl p-6 card-hover reveal">
+          <div class="w-10 h-10 rounded-xl bg-forest text-mint flex items-center justify-center mb-4">
+            <i data-lucide="layers" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-display font-extrabold text-xl mb-2">Motion Graphics & SFX</h3>
+          <p class="text-sm text-forest/85">Títulos animados, lower thirds, intros/outros y diseño de sonido para darle más nivel a tu video.</p>
         </div>
       </div>
     </div>
@@ -375,6 +386,9 @@
         </button>
         <button id="cat-eventos" type="button" onclick="setCategory('eventos')" class="cat-btn-inactive border-2 px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-colors inline-flex items-center gap-1.5">
           <i data-lucide="party-popper" class="w-4 h-4"></i> Cumpleaños & Eventos
+        </button>
+        <button id="cat-motion" type="button" onclick="setCategory('motion')" class="cat-btn-inactive border-2 px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-colors inline-flex items-center gap-1.5">
+          <i data-lucide="layers" class="w-4 h-4"></i> Motion Graphics
         </button>
       </div>
 
@@ -471,6 +485,14 @@
         <h3 class="font-display font-extrabold text-lg mb-2">Cancelaciones</h3>
         <p class="text-sm text-forest/75">Una vez iniciada la edición no se realizan reembolsos totales por el tiempo y trabajo ya invertidos en el proyecto.</p>
       </div>
+
+      <div class="bg-white border-2 border-forest rounded-3xl p-6 md:col-span-2">
+        <div class="w-10 h-10 rounded-xl bg-mint text-forest flex items-center justify-center mb-4">
+          <i data-lucide="briefcase" class="w-5 h-5"></i>
+        </div>
+        <h3 class="font-display font-extrabold text-lg mb-2">Uso en portafolio</h3>
+        <p class="text-sm text-forest/75">Los proyectos finalizados pueden mostrarse como referencia de mi trabajo en este portafolio.</p>
+      </div>
     </div>
   </section>
 
@@ -540,6 +562,7 @@
               <option value="Gameplay & YouTube">Gameplay & YouTube</option>
               <option value="Bodas & Aniversarios">Bodas & Aniversarios</option>
               <option value="Cumpleaños & Eventos">Cumpleaños & Eventos</option>
+              <option value="Motion Graphics & SFX">Motion Graphics & SFX</option>
             </select>
           </div>
           <div>
@@ -726,6 +749,19 @@
           { badge: 'Mensual', title: 'Pro', desc: 'Cobertura de edición continua para alta demanda.', price: 'A medida', sub: '12+ videos / mes', featured: false, features: ['12+ videos al mes', 'Entrega prioritaria', 'Ajustes flexibles', 'Atención directa'], cta: 'Elegir Pro' },
         ],
       },
+      motion: {
+        label: 'Motion Graphics',
+        video: [
+          { badge: 'Corto', title: 'Intro / Lower Third', desc: 'Títulos animados, cintillos o intro/outro limpio para tu canal o marca.', price: 'Desde S/ 50', sub: '~ $14 USD · Entrega con fondo o alfa', featured: false, features: ['Animación de logo, título o redes', 'Diseño de sonido (SFX) puntual', 'Entrega en alta calidad', '1 ronda de ajustes'], cta: 'Cotizar animación' },
+          { badge: 'Más pedido', title: 'Reel con Motion Graphics', desc: 'Edición vertical con subtítulos animados, íconos y gráficos dinámicos.', price: 'Desde S/ 85', sub: '~ $23 USD · 9:16 de alto impacto', featured: true, features: ['Subtítulos animados avanzados', 'Gráficos, íconos y transiciones', 'Diseño de sonido (SFX) y música', '2 rondas de ajustes'], cta: 'Cotizar reel MG' },
+          { badge: 'Completo', title: 'Video Explicativo / Promo', desc: 'Ideal para lanzamientos, anuncios o videos con apoyo visual animado.', price: 'A medida', sub: '16:9 o 9:16', featured: false, features: ['Motion graphics integrados', 'Diseño de sonido (SFX) completo', 'Voz en off opcional', 'Ajustes puntuales incluidos'], cta: 'Cotizar proyecto' },
+        ],
+        mensual: [
+          { badge: 'Mensual', title: 'Creador Visual', desc: 'Eleva tus videos semanales con animaciones y SFX.', price: 'Desde S/ 220', sub: '4 videos / mes', featured: false, features: ['4 ediciones con motion graphics', 'Títulos y subtítulos animados', 'Diseño de sonido (SFX)', '1 a 2 rondas de ajustes'], cta: 'Elegir Inicial' },
+          { badge: 'Más pedido', title: 'Marca Dinámica', desc: 'Contenido constante con identidad visual animada.', price: 'Desde S/ 390', sub: '8 videos / mes · Prioridad', featured: true, features: ['8 videos con motion graphics', 'Plantillas propias para tu marca', 'Diseño de sonido (SFX) incluido', '2 rondas de ajustes'], cta: 'Elegir Marca' },
+          { badge: 'Mensual', title: 'Estudio Pro', desc: 'Flujo continuo de edición avanzada para campañas.', price: 'A medida', sub: '12+ videos / mes', featured: false, features: ['12+ ediciones con animación', 'Prioridad en entregas', 'Ajustes flexibles', 'Atención directa'], cta: 'Elegir Pro' },
+        ],
+      },
     };
 
     let currentCategory = 'redes';
@@ -733,7 +769,7 @@
 
     function setCategory(cat) {
       currentCategory = cat;
-      ['redes', 'gameplay', 'bodas', 'eventos'].forEach((id) => {
+      ['redes', 'gameplay', 'bodas', 'eventos', 'motion'].forEach((id) => {
         const el = document.getElementById(`cat-${id}`);
         el.className = `${id === cat ? 'cat-btn-active' : 'cat-btn-inactive'} border-2 px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-colors inline-flex items-center gap-1.5`;
       });
