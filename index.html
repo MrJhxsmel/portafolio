@@ -111,6 +111,17 @@
       color: #0B3B2C;
     }
 
+    .cat-btn-active {
+      background-color: #A7F3D0;
+      color: #0B3B2C;
+      border-color: #0B3B2C;
+    }
+    .cat-btn-inactive {
+      background-color: #FFFFFF;
+      color: #0B3B2C;
+      border-color: rgba(11, 59, 44, 0.25);
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .spin-slow, .marquee-track, .hero-in { animation: none !important; }
       .reveal { opacity: 1; transform: none; transition: none; }
@@ -301,17 +312,33 @@
     </div>
   </section>
 
-  <!-- 7. Planes con SWITCH (Por video / Mensual) + Ventajas y Desventajas -->
+  <!-- 7. Planes por CATEGORÍA + Switch (Por video / Mensual) + Ventajas y Desventajas -->
   <section id="planes" class="py-20 px-4 max-w-6xl mx-auto">
     <div class="text-center max-w-2xl mx-auto mb-8 reveal">
-      <span class="text-xs font-extrabold uppercase tracking-widest text-emeraldBrand">Planes</span>
-      <h2 class="font-display font-extrabold text-3xl md:text-5xl mt-1">Elige cómo trabajar</h2>
+      <span class="text-xs font-extrabold uppercase tracking-widest text-emeraldBrand">Planes por categoría</span>
+      <h2 class="font-display font-extrabold text-3xl md:text-5xl mt-1">Elige lo que necesitas</h2>
       <p class="text-forest/75 mt-3 text-sm md:text-base">
-        Cambia entre <strong>Por video</strong> y <strong>Mensual</strong> para ver las opciones, ventajas y desventajas de cada modalidad.
+        Selecciona tu categoría y cambia entre <strong>Por video</strong> y <strong>Mensual</strong> para ver las opciones, ventajas y desventajas.
       </p>
 
-      <!-- Switch interactivo -->
-      <div class="inline-flex items-center p-1.5 rounded-full border-2 border-forest bg-white mt-7 shadow-sm" role="tablist" aria-label="Modalidad de planes">
+      <!-- Selector de Categorías más pedidas -->
+      <div class="flex flex-wrap justify-center gap-2 mt-7" role="tablist" aria-label="Categorías de edición">
+        <button id="cat-redes" type="button" onclick="setCategory('redes')" class="cat-btn-active border-2 px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-colors inline-flex items-center gap-1.5">
+          <i data-lucide="smartphone" class="w-4 h-4"></i> TikTok / Reels / Marcas
+        </button>
+        <button id="cat-gameplay" type="button" onclick="setCategory('gameplay')" class="cat-btn-inactive border-2 px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-colors inline-flex items-center gap-1.5">
+          <i data-lucide="gamepad-2" class="w-4 h-4"></i> Gameplay & YouTube
+        </button>
+        <button id="cat-bodas" type="button" onclick="setCategory('bodas')" class="cat-btn-inactive border-2 px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-colors inline-flex items-center gap-1.5">
+          <i data-lucide="heart" class="w-4 h-4"></i> Bodas & Aniversarios
+        </button>
+        <button id="cat-eventos" type="button" onclick="setCategory('eventos')" class="cat-btn-inactive border-2 px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-colors inline-flex items-center gap-1.5">
+          <i data-lucide="party-popper" class="w-4 h-4"></i> Cumpleaños & Eventos
+        </button>
+      </div>
+
+      <!-- Switch interactivo Por video / Mensual -->
+      <div class="inline-flex items-center p-1.5 rounded-full border-2 border-forest bg-white mt-5 shadow-sm" role="tablist" aria-label="Modalidad de planes">
         <button id="toggle-video" type="button" onclick="setPlanMode('video')" role="tab" aria-selected="true"
                 class="plan-btn-active px-6 py-2.5 rounded-full text-sm font-bold transition-colors">
           Por video
@@ -324,7 +351,7 @@
       </div>
     </div>
 
-    <!-- Contenedor dinámico de 3 planes -->
+    <!-- Contenedor dinámico de planes -->
     <div id="plans-grid" class="grid md:grid-cols-3 gap-6 items-stretch"></div>
 
     <!-- Bloque dinámico de Ventajas y Desventajas -->
@@ -403,28 +430,28 @@
       <form id="email-form" class="bg-cream text-forest rounded-3xl p-6 md:p-8 shadow-xl mb-10">
         <div class="grid sm:grid-cols-2 gap-4 mb-4">
           <div>
-            <label for="video-type" class="block text-xs font-extrabold uppercase tracking-wider mb-1.5">Modalidad de interés</label>
+            <label for="video-type" class="block text-xs font-extrabold uppercase tracking-wider mb-1.5">Categoría</label>
             <select id="video-type" class="w-full rounded-xl border-2 border-forest/20 bg-white px-4 py-2.5 text-sm font-semibold focus:border-emeraldBrand focus:outline-none">
-              <option value="Plan por Video (Corto / Redes)">Plan por Video — Corto / Redes</option>
-              <option value="Plan por Video (Gameplay / YouTube)">Plan por Video — Gameplay / YouTube</option>
-              <option value="Plan por Video (Boda / Aniversario / Evento)">Plan por Video — Boda / Aniversario / Evento</option>
-              <option value="Plan Mensual Inicial (4 videos/mes)">Plan Mensual Inicial (4 videos/mes)</option>
-              <option value="Plan Mensual Creador (8 videos/mes)">Plan Mensual Creador (8 videos/mes)</option>
-              <option value="Plan Mensual Pro (12+ videos/mes)">Plan Mensual Pro (12+ videos/mes)</option>
+              <option value="TikTok / Reels / Marcas">TikTok / Reels / Marcas</option>
+              <option value="Gameplay & YouTube">Gameplay & YouTube</option>
+              <option value="Bodas & Aniversarios">Bodas & Aniversarios</option>
+              <option value="Cumpleaños & Eventos">Cumpleaños & Eventos</option>
             </select>
           </div>
           <div>
-            <label for="video-format" class="block text-xs font-extrabold uppercase tracking-wider mb-1.5">Formato</label>
+            <label for="video-format" class="block text-xs font-extrabold uppercase tracking-wider mb-1.5">Modalidad / Formato</label>
             <select id="video-format" class="w-full rounded-xl border-2 border-forest/20 bg-white px-4 py-2.5 text-sm font-semibold focus:border-emeraldBrand focus:outline-none">
-              <option value="Vertical (9:16)">Vertical (9:16) — TikTok / Reels / Shorts</option>
-              <option value="Horizontal (16:9)">Horizontal (16:9) — YouTube / Eventos</option>
+              <option value="Por video — Vertical (9:16)">Por video — Vertical (9:16)</option>
+              <option value="Por video — Horizontal (16:9)">Por video — Horizontal (16:9)</option>
+              <option value="Plan Mensual — Vertical (9:16)">Plan Mensual — Vertical (9:16)</option>
+              <option value="Plan Mensual — Horizontal (16:9)">Plan Mensual — Horizontal (16:9)</option>
               <option value="Ambos formatos">Ambos formatos</option>
             </select>
           </div>
         </div>
         <div class="mb-4">
           <label for="video-note" class="block text-xs font-extrabold uppercase tracking-wider mb-1.5">Cuéntame brevemente tu idea (opcional)</label>
-          <input id="video-note" type="text" placeholder="Ej: Tengo 30 mins de gameplay y quiero sacar un resumen divertido..."
+          <input id="video-note" type="text" placeholder="Ej: Tengo 30 mins de gameplay o clips de una boda..."
                  class="w-full rounded-xl border-2 border-forest/20 bg-white px-4 py-2.5 text-sm focus:border-emeraldBrand focus:outline-none" />
         </div>
         <button type="submit"
@@ -469,62 +496,67 @@
       },
     ];
 
-    const planData = {
-      video: {
-        cards: [
-          {
-            badge: 'Por video',
-            title: 'Corto / Redes',
-            desc: 'Ideal para probar mi trabajo con un TikTok, Reel o Short listo para subir.',
-            price: 'Pago único',
-            sub: 'Vertical 9:16',
-            featured: false,
-            features: [
-              '1 video dinámico de hasta ~60 seg',
-              'Cortes limpios, ritmo y música',
-              'Subtítulos claros en pantalla',
-              '1 ronda de ajustes puntuales',
-            ],
-            cta: 'Cotizar corto',
-            subject: 'Plan por Video — Corto / Redes',
-          },
-          {
-            badge: 'Más pedido',
-            title: 'Gameplay / YouTube',
-            desc: 'Montajes, highlights o resúmenes de partidas en 16:9 o adaptados a Shorts.',
-            price: 'Pago único',
-            sub: '16:9 o 9:16',
-            featured: true,
-            features: [
-              'Selección de mejores momentos',
-              'Edición ágil con efectos y ritmo',
-              'Texto o subtítulos donde haga falta',
-              '2 rondas de ajustes puntuales',
-            ],
-            cta: 'Cotizar gameplay',
-            subject: 'Plan por Video — Gameplay / YouTube',
-          },
-          {
-            badge: 'Por evento',
-            title: 'Bodas & Eventos',
-            desc: 'Para aniversarios, bodas, cumpleaños, viajes o recuerdos especiales.',
-            price: 'A medida',
-            sub: 'Según duración final',
-            featured: false,
-            features: [
-              'Organización de todo tu material',
-              'Música emotiva y transiciones limpias',
-              'Entrega en horizontal o vertical',
-              'Voz en off opcional si la necesitas',
-            ],
-            cta: 'Cotizar evento',
-            subject: 'Plan por Video — Bodas y Eventos',
-          },
+    const catalog = {
+      redes: {
+        label: 'TikTok / Reels / Marcas',
+        video: [
+          { badge: 'Básico', title: '1 Video Corto', desc: 'Para probar mi estilo con un TikTok o Reel listo para subir.', price: 'Pago único', sub: 'Hasta ~60 seg · 9:16', featured: false, features: ['Cortes limpios y ritmo ágil', 'Música y ajuste básico', 'Subtítulos claros', '1 ronda de ajustes'], cta: 'Cotizar 1 video' },
+          { badge: 'Más pedido', title: 'Video Comercial', desc: 'Ideal para tiendas, productos o promociones que buscan retener.', price: 'Pago único', sub: '9:16 · Mayor impacto', featured: true, features: ['Gancho inicial en los primeros segundos', 'Subtítulos dinámicos y textos clave', 'Transiciones y efectos suaves', 'Voz en off opcional'], cta: 'Cotizar comercial' },
+          { badge: 'Pack prueba', title: '3 Videos Cortos', desc: 'Para lanzar una campaña puntual o probar varios ángulos.', price: 'Pago único', sub: 'Ahorro en pack', featured: false, features: ['3 videos verticales (9:16)', 'Estética uniforme para tu marca', 'Selección de mejores tomas', '2 rondas de ajustes'], cta: 'Cotizar pack de 3' },
         ],
+        mensual: [
+          { badge: 'Mensual', title: 'Inicial', desc: 'Mantén tu perfil activo con contenido semanal.', price: '4 videos / mes', sub: '1 por semana', featured: false, features: ['4 TikToks / Reels al mes', 'Subtítulos claros y música', '1 a 2 rondas de ajustes', 'Menor costo por video'], cta: 'Elegir Inicial' },
+          { badge: 'Más pedido', title: 'Creador / Marca', desc: 'Ritmo constante para crecer tu negocio o cuenta personal.', price: '8 videos / mes', sub: '2 por semana', featured: true, features: ['8 videos verticales (9:16)', 'Prioridad en tiempos de entrega', 'Estética consistente de marca', '2 rondas de ajustes por video'], cta: 'Elegir Creador' },
+          { badge: 'Mensual', title: 'Pro', desc: 'Publicación frecuente para tiendas o marcas muy activas.', price: '12+ videos / mes', sub: 'Máximo ahorro', featured: false, features: ['12 o más videos al mes', 'Atención prioritaria directa', 'Voz en off opcional incluida', 'Ajustes flexibles'], cta: 'Elegir Pro' },
+        ],
+      },
+      gameplay: {
+        label: 'Gameplay & YouTube',
+        video: [
+          { badge: 'Corto', title: 'Clip / Short', desc: 'Saca el mejor momento de tu partida para TikTok, Reels o Shorts.', price: 'Pago único', sub: 'Vertical 9:16', featured: false, features: ['1 clip dinámico de tu partida', 'Subtítulos y zoom en momentos clave', 'Efectos de sonido puntuales', '1 ronda de ajustes'], cta: 'Cotizar clip' },
+          { badge: 'Más pedido', title: 'Resumen / Highlight', desc: 'De una partida larga a un video entretenido y con ritmo.', price: 'Pago único', sub: 'Horizontal 16:9', featured: true, features: ['Selección de mejores jugadas/fails', 'Cortes rápidos y ritmo divertido', 'Música y textos en pantalla', '2 rondas de ajustes'], cta: 'Cotizar highlight' },
+          { badge: 'Combo', title: 'Video + 2 Shorts', desc: 'Tu video principal de YouTube más 2 clips listos para redes.', price: 'Pago único', sub: '16:9 + 9:16', featured: false, features: ['1 video horizontal completo', '2 extractos verticales (9:16)', 'Mismo estilo en ambos formatos', 'Ideal para crecer en varias redes'], cta: 'Cotizar combo' },
+        ],
+        mensual: [
+          { badge: 'Mensual', title: 'Streamer Inicial', desc: 'Mantén tus redes vivas con clips de tus streams.', price: '4 videos / mes', sub: 'Shorts o 16:9', featured: false, features: ['4 clips o resúmenes al mes', 'Subtítulos dinámicos', 'Cortes ágiles', 'Tarifa reducida'], cta: 'Elegir Inicial' },
+          { badge: 'Más pedido', title: 'Gamer Constante', desc: 'Perfecto para subir highlights y Shorts todas las semanas.', price: '8 videos / mes', sub: 'Mixto 16:9 / 9:16', featured: true, features: ['8 ediciones al mes', 'Selección de mejores momentos', 'Prioridad en agenda', '2 rondas de ajustes'], cta: 'Elegir Gamer' },
+          { badge: 'Mensual', title: 'Canal Pro', desc: 'Producción constante para YouTube, TikTok y Reels.', price: '12+ videos / mes', sub: 'Máximo ahorro', featured: false, features: ['12+ videos o combos al mes', 'Comunicación directa y rápida', 'Estilo consistente de tu canal', 'Voz en off opcional'], cta: 'Elegir Pro' },
+        ],
+      },
+      bodas: {
+        label: 'Bodas & Aniversarios',
+        video: [
+          { badge: 'Corto', title: 'Reel de Recuerdo', desc: 'Un resumen breve y emotivo para compartir en Instagram o TikTok.', price: 'Pago único', sub: 'Vertical 9:16', featured: false, features: ['Resumen de 1 a 2 minutos', 'Música emotiva acorde al momento', 'Transiciones suaves y limpias', '1 ronda de ajustes'], cta: 'Cotizar reel' },
+          { badge: 'Más pedido', title: 'Video Resumen', desc: 'Los mejores momentos de tu boda o aniversario en formato cine.', price: 'Pago único', sub: 'Horizontal 16:9', featured: true, features: ['Organización de todo tu material', 'Montaje emotivo (3 a 8 min aprox.)', 'Corrección ligera de luz/color', '2 rondas de ajustes'], cta: 'Cotizar resumen' },
+          { badge: 'Completo', title: 'Pack Memoria', desc: 'Video completo horizontal + reel vertical para redes.', price: 'A medida', sub: '16:9 + 9:16', featured: false, features: ['Resumen completo en 16:9', 'Reel vertical para compartir rápido', 'Música personalizada', 'Voz en off opcional'], cta: 'Cotizar pack' },
+        ],
+        mensual: [
+          { badge: 'Mensual', title: 'Fotógrafo / Estudio', desc: 'Para estudios o fotógrafos que entregan reels de sus eventos.', price: '4 videos / mes', sub: 'Ideal para marcas', featured: false, features: ['4 resúmenes o reels al mes', 'Entrega ágil para tus clientes', 'Estilo limpio y consistente', 'Tarifa preferencial'], cta: 'Elegir Inicial' },
+          { badge: 'Más pedido', title: 'Agencia / Planner', desc: 'Edición continua de bodas, previas y aniversarios.', price: '8 videos / mes', sub: 'Prioridad en entrega', featured: true, features: ['8 videos en 16:9 o 9:16', 'Prioridad en mi agenda', '2 rondas de ajustes por video', 'Comunicación directa'], cta: 'Elegir Agencia' },
+          { badge: 'Mensual', title: 'Estudio Pro', desc: 'Alto volumen de edición para temporadas de eventos.', price: '12+ videos / mes', sub: 'Máximo ahorro', featured: false, features: ['12 o más ediciones al mes', 'Flujo constante de entregas', 'Ajustes flexibles', 'Atención prioritaria'], cta: 'Elegir Pro' },
+        ],
+      },
+      eventos: {
+        label: 'Cumpleaños & Eventos',
+        video: [
+          { badge: 'Corto', title: 'Aftermovie / Reel', desc: 'Lo mejor de tu fiesta, viaje o graduación listo para compartir.', price: 'Pago único', sub: 'Vertical 9:16', featured: false, features: ['Resumen dinámico de ~60 seg', 'Música con buena vibra', 'Cortes limpios al ritmo', '1 ronda de ajustes'], cta: 'Cotizar reel' },
+          { badge: 'Más pedido', title: 'Resumen del Evento', desc: 'Todos tus clips sueltos unidos en un video inolvidable.', price: 'Pago único', sub: '16:9 o 9:16', featured: true, features: ['Ordeno todo tu material grabado', 'Selección de mejores momentos', 'Textos o títulos sencillos', '2 rondas de ajustes'], cta: 'Cotizar evento' },
+          { badge: 'Completo', title: 'Pack Evento', desc: 'Resumen largo para guardar + clip corto para redes.', price: 'A medida', sub: '16:9 + 9:16', featured: false, features: ['Video principal completo', 'Reel vertical para estados/redes', 'Música a elección', 'Voz en off opcional'], cta: 'Cotizar pack' },
+        ],
+        mensual: [
+          { badge: 'Mensual', title: 'Básico Eventos', desc: 'Para organizadores o locales con eventos semanales.', price: '4 videos / mes', sub: '1 por semana', featured: false, features: ['4 resúmenes o reels al mes', 'Entrega ágil post-evento', '1 a 2 rondas de ajustes', 'Menor costo por video'], cta: 'Elegir Básico' },
+          { badge: 'Más pedido', title: 'Constante', desc: 'Ideal para DJs, productoras o locales nocturnos.', price: '8 videos / mes', sub: '2 por semana', featured: true, features: ['8 ediciones dinámicas al mes', 'Prioridad en agenda', 'Estilo uniforme de marca', '2 rondas de ajustes'], cta: 'Elegir Constante' },
+          { badge: 'Mensual', title: 'Pro', desc: 'Cobertura de edición continua para alta demanda.', price: '12+ videos / mes', sub: 'Máximo ahorro', featured: false, features: ['12+ videos al mes', 'Entrega prioritaria', 'Ajustes flexibles', 'Atención directa'], cta: 'Elegir Pro' },
+        ],
+      },
+    };
+
+    const prosConsData = {
+      video: {
         pros: [
           'Cero compromiso mensual: pagas solo cuando necesitas un video.',
           'Perfecto para probar mi estilo y ver cómo quedan tus clips.',
-          'Ideal para fechas puntuales como bodas, aniversarios o lanzamientos.',
+          'Ideal para fechas puntuales como bodas, aniversarios o cumpleaños.',
         ],
         cons: [
           'El costo por video suele ser un poco mayor que en un plan mensual.',
@@ -533,56 +565,6 @@
         ],
       },
       mensual: {
-        cards: [
-          {
-            badge: 'Mensual',
-            title: 'Inicial',
-            desc: 'Mantén presencia constante con 1 video nuevo cada semana.',
-            price: '4 videos / mes',
-            sub: 'Tarifa mensual reducida',
-            featured: false,
-            features: [
-              '4 videos (9:16, 16:9 o mixto)',
-              'Edición fluida, música y subtítulos',
-              '1 a 2 rondas de ajustes por video',
-              'Ahorras frente al pago por video',
-            ],
-            cta: 'Elegir Inicial',
-            subject: 'Plan Mensual Inicial (4 videos/mes)',
-          },
-          {
-            badge: 'Más pedido',
-            title: 'Creador / Marca',
-            desc: 'Pensado para negocios o canales de gameplay que publican seguido.',
-            price: '8 videos / mes',
-            sub: '2 videos por semana',
-            featured: true,
-            features: [
-              '8 videos al mes en el formato que elijas',
-              'Prioridad en tiempos de entrega',
-              'Selección de mejores clips de tus grabaciones',
-              '2 rondas de ajustes por video',
-            ],
-            cta: 'Elegir Creador',
-            subject: 'Plan Mensual Creador (8 videos/mes)',
-          },
-          {
-            badge: 'Mensual',
-            title: 'Pro',
-            desc: 'Máximo ritmo de publicación para streamers, tiendas o creadores activos.',
-            price: '12+ videos / mes',
-            sub: 'Mayor ahorro por video',
-            featured: false,
-            features: [
-              'De 12 videos a más según tu ritmo',
-              'Atención prioritaria y comunicación directa',
-              'Ajustes flexibles hasta dejarlo listo',
-              'Voz en off opcional incluida',
-            ],
-            cta: 'Elegir Pro',
-            subject: 'Plan Mensual Pro (12+ videos/mes)',
-          },
-        ],
         pros: [
           'Mejor precio por cada video editado en comparación al pago único.',
           'Prioridad en mi agenda para que nunca te quedes sin contenido.',
@@ -596,7 +578,20 @@
       },
     };
 
+    let currentCategory = 'redes';
+    let currentMode = 'video';
+
+    function setCategory(cat) {
+      currentCategory = cat;
+      ['redes', 'gameplay', 'bodas', 'eventos'].forEach((id) => {
+        const el = document.getElementById(`cat-${id}`);
+        el.className = `${id === cat ? 'cat-btn-active' : 'cat-btn-inactive'} border-2 px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-colors inline-flex items-center gap-1.5`;
+      });
+      renderPlans();
+    }
+
     function setPlanMode(mode) {
+      currentMode = mode;
       const btnVideo = document.getElementById('toggle-video');
       const btnMensual = document.getElementById('toggle-mensual');
       const isVideo = mode === 'video';
@@ -605,38 +600,46 @@
       btnVideo.setAttribute('aria-selected', isVideo);
       btnMensual.className = `${!isVideo ? 'plan-btn-active' : 'plan-btn-inactive'} px-6 py-2.5 rounded-full text-sm font-bold transition-colors inline-flex items-center gap-2`;
       btnMensual.setAttribute('aria-selected', !isVideo);
+      renderPlans();
+    }
 
-      const data = planData[mode];
+    function renderPlans() {
+      const catInfo = catalog[currentCategory];
+      const cards = catInfo[currentMode];
+      const isVideo = currentMode === 'video';
       const plansGrid = document.getElementById('plans-grid');
 
-      plansGrid.innerHTML = data.cards.map((c) => `
-        <div class="${c.featured ? 'bg-forest text-cream shadow-xl relative' : 'bg-white text-forest'} border-2 border-forest rounded-3xl p-8 flex flex-col justify-between card-hover">
-          ${c.featured ? `<span class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-mint text-forest text-[11px] font-extrabold uppercase tracking-wider px-4 py-1 rounded-full border-2 border-forest">${c.badge}</span>` : ''}
-          <div>
-            ${!c.featured ? `<span class="inline-block pill-tag text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full mb-4">${c.badge}</span>` : `<span class="inline-block bg-cream/15 text-mint text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full mb-4">${mode === 'video' ? 'Por video' : 'Mensual'}</span>`}
-            <h3 class="font-display font-extrabold text-2xl">${c.title}</h3>
-            <p class="text-sm ${c.featured ? 'text-cream/75' : 'text-forest/75'} mt-2">${c.desc}</p>
-            <p class="font-display font-black text-3xl mt-6 ${c.featured ? 'text-mint' : 'text-forest'}">${c.price}</p>
-            <p class="text-xs ${c.featured ? 'text-cream/60' : 'text-forest/60'} mb-6">${c.sub}</p>
-            <ul class="space-y-3 text-sm ${c.featured ? 'text-cream/90 border-cream/15' : 'text-forest/85 border-forest/10'} border-t pt-5">
-              ${c.features.map((f) => `<li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 ${c.featured ? 'text-mint' : 'text-emeraldBrand'} shrink-0 mt-0.5"></i> ${f}</li>`).join('')}
-            </ul>
+      plansGrid.innerHTML = cards.map((c) => {
+        const subject = `${catInfo.label} — ${c.title} (${isVideo ? 'Por video' : 'Mensual'})`;
+        return `
+          <div class="${c.featured ? 'bg-forest text-cream shadow-xl relative' : 'bg-white text-forest'} border-2 border-forest rounded-3xl p-8 flex flex-col justify-between card-hover">
+            ${c.featured ? `<span class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-mint text-forest text-[11px] font-extrabold uppercase tracking-wider px-4 py-1 rounded-full border-2 border-forest">${c.badge}</span>` : ''}
+            <div>
+              ${!c.featured ? `<span class="inline-block pill-tag text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full mb-4">${c.badge}</span>` : `<span class="inline-block bg-cream/15 text-mint text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full mb-4">${catInfo.label}</span>`}
+              <h3 class="font-display font-extrabold text-2xl">${c.title}</h3>
+              <p class="text-sm ${c.featured ? 'text-cream/75' : 'text-forest/75'} mt-2">${c.desc}</p>
+              <p class="font-display font-black text-3xl mt-6 ${c.featured ? 'text-mint' : 'text-forest'}">${c.price}</p>
+              <p class="text-xs ${c.featured ? 'text-cream/60' : 'text-forest/60'} mb-6">${c.sub}</p>
+              <ul class="space-y-3 text-sm ${c.featured ? 'text-cream/90 border-cream/15' : 'text-forest/85 border-forest/10'} border-t pt-5">
+                ${c.features.map((f) => `<li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 ${c.featured ? 'text-mint' : 'text-emeraldBrand'} shrink-0 mt-0.5"></i> ${f}</li>`).join('')}
+              </ul>
+            </div>
+            <a href="mailto:mrjhxsmel@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent('Hola Jhosmel,\n\nMe interesa: ' + subject + '.\n- Detalle de mis clips: \n\n¡Gracias!')}"
+               class="mt-8 w-full text-center font-bold py-3 rounded-full transition-colors ${c.featured ? 'bg-mint text-forest hover:bg-emeraldBrand' : 'border-2 border-forest text-forest hover:bg-forest hover:text-cream'}">
+              ${c.cta}
+            </a>
           </div>
-          <a href="mailto:mrjhxsmel@gmail.com?subject=${encodeURIComponent(c.subject)}&body=${encodeURIComponent('Hola Jhosmel,\n\nMe interesa el ' + c.subject + '.\n- Tipo de video: \n- Formato: \n\n¡Gracias!')}"
-             class="mt-8 w-full text-center font-bold py-3 rounded-full transition-colors ${c.featured ? 'bg-mint text-forest hover:bg-emeraldBrand' : 'border-2 border-forest text-forest hover:bg-forest hover:text-cream'}">
-            ${c.cta}
-          </a>
-        </div>
-      `).join('');
+        `;
+      }).join('');
 
-      const prosConsBox = document.getElementById('pros-cons-box');
-      prosConsBox.innerHTML = `
+      const pc = prosConsData[currentMode];
+      document.getElementById('pros-cons-box').innerHTML = `
         <div class="bg-mint/30 border-2 border-forest rounded-3xl p-6">
           <p class="text-xs font-extrabold uppercase tracking-wider text-forest mb-3 flex items-center gap-2">
             <i data-lucide="thumbs-up" class="w-4 h-4"></i> Ventajas (${isVideo ? 'Por video' : 'Mensual'})
           </p>
           <ul class="space-y-2 text-sm text-forest/90">
-            ${data.pros.map((item) => `<li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emeraldBrand shrink-0 mt-0.5"></i> ${item}</li>`).join('')}
+            ${pc.pros.map((item) => `<li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emeraldBrand shrink-0 mt-0.5"></i> ${item}</li>`).join('')}
           </ul>
         </div>
         <div class="bg-white border-2 border-forest/40 rounded-3xl p-6">
@@ -644,7 +647,7 @@
             <i data-lucide="info" class="w-4 h-4"></i> Desventajas (${isVideo ? 'Por video' : 'Mensual'})
           </p>
           <ul class="space-y-2 text-sm text-forest/80">
-            ${data.cons.map((item) => `<li class="flex items-start gap-2"><i data-lucide="minus-circle" class="w-4 h-4 text-forest/60 shrink-0 mt-0.5"></i> ${item}</li>`).join('')}
+            ${pc.cons.map((item) => `<li class="flex items-start gap-2"><i data-lucide="minus-circle" class="w-4 h-4 text-forest/60 shrink-0 mt-0.5"></i> ${item}</li>`).join('')}
           </ul>
         </div>
       `;
@@ -709,7 +712,7 @@
       const format = document.getElementById('video-format').value;
       const note = document.getElementById('video-note').value.trim();
       const subject = `Quiero editar un video: ${type}`;
-      let body = `Hola Jhosmel,\n\nQuiero editar un video.\n- Plan: ${type}\n- Formato: ${format}`;
+      let body = `Hola Jhosmel,\n\nQuiero editar un video.\n- Categoría: ${type}\n- Modalidad / Formato: ${format}`;
       if (note) body += `\n- Detalle: ${note}`;
       body += `\n\n¡Quedo atento!`;
       window.location.href = `mailto:mrjhxsmel@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
@@ -725,7 +728,7 @@
     });
 
     renderProjects();
-    setPlanMode('video');
+    renderPlans();
 
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
