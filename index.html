@@ -101,13 +101,14 @@
 
   <!-- 1. Navbar flotante con menú móvil -->
   <header class="fixed top-4 left-0 right-0 z-40 px-4 flex flex-col items-center">
-    <nav class="nav-pill rounded-full px-5 py-2.5 flex items-center justify-between md:justify-center gap-6 w-full max-w-2xl md:w-auto">
+    <nav class="nav-pill rounded-full px-5 py-2.5 flex items-center justify-between md:justify-center gap-6 w-full max-w-3xl md:w-auto">
       <a href="#inicio" class="font-display font-extrabold text-lg tracking-tight text-forest">jhosmel</a>
       <div class="hidden md:flex items-center gap-5 text-sm font-semibold text-forest/80">
         <a href="#sobre-mi" class="hover:text-forest transition-colors">Qué edito</a>
         <a href="#proyectos" class="hover:text-forest transition-colors">Proyectos</a>
         <a href="#servicios" class="hover:text-forest transition-colors">Servicios</a>
         <a href="#planes" class="hover:text-forest transition-colors">Planes</a>
+        <a href="#clausulas" class="hover:text-forest transition-colors">Reglas</a>
         <a href="#faq" class="hover:text-forest transition-colors">FAQ</a>
       </div>
       <div class="flex items-center gap-2">
@@ -126,6 +127,7 @@
       <a href="#proyectos" class="mobile-link px-3 py-2 rounded-xl hover:bg-mint/40">Proyectos</a>
       <a href="#servicios" class="mobile-link px-3 py-2 rounded-xl hover:bg-mint/40">Servicios</a>
       <a href="#planes" class="mobile-link px-3 py-2 rounded-xl hover:bg-mint/40">Planes</a>
+      <a href="#clausulas" class="mobile-link px-3 py-2 rounded-xl hover:bg-mint/40">Cláusulas y reglas</a>
       <a href="#faq" class="mobile-link px-3 py-2 rounded-xl hover:bg-mint/40">FAQ</a>
     </div>
   </header>
@@ -423,6 +425,67 @@
         <span class="font-display font-black text-3xl text-forest">04</span>
         <h3 class="font-bold text-lg mt-2 mb-1">Listo para compartir</h3>
         <p class="text-sm text-forest/80">Te entrego el archivo final en el formato que necesites: vertical u horizontal.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8.5 Cláusulas / Lo que no está permitido -->
+  <section id="clausulas" class="py-16 px-4 max-w-6xl mx-auto">
+    <div class="reveal mb-8">
+      <span class="text-xs font-extrabold uppercase tracking-widest text-emeraldBrand">Reglas claras</span>
+      <h2 class="font-display font-extrabold text-3xl md:text-5xl mt-1">Cláusulas y lo que no está permitido</h2>
+      <p class="text-forest/75 mt-2 max-w-2xl text-sm md:text-base">
+        Para trabajar tranquilos, cuidar tu material y respetar los tiempos de entrega, ten en cuenta estas reglas antes de enviar tu pedido.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5 reveal">
+      <div class="bg-white border-2 border-forest rounded-3xl p-6">
+        <div class="w-10 h-10 rounded-xl bg-red-100 text-red-700 flex items-center justify-center mb-4">
+          <i data-lucide="ban" class="w-5 h-5"></i>
+        </div>
+        <h3 class="font-display font-extrabold text-lg mb-2">Contenido no permitido</h3>
+        <p class="text-sm text-forest/75">No se edita material ilegal, explícito (+18), violencia extrema, discursos de odio, acoso, estafas ni contenido que dañe a terceros.</p>
+      </div>
+
+      <div class="bg-white border-2 border-forest rounded-3xl p-6">
+        <div class="w-10 h-10 rounded-xl bg-mint text-forest flex items-center justify-center mb-4">
+          <i data-lucide="copyright" class="w-5 h-5"></i>
+        </div>
+        <h3 class="font-display font-extrabold text-lg mb-2">Derechos y marcas de agua</h3>
+        <p class="text-sm text-forest/75">No se quitan marcas de agua de otros creadores o bancos de pago sin licencia. El cliente debe tener permiso para usar los clips que envía.</p>
+      </div>
+
+      <div class="bg-white border-2 border-forest rounded-3xl p-6">
+        <div class="w-10 h-10 rounded-xl bg-mint text-forest flex items-center justify-center mb-4">
+          <i data-lucide="refresh-cw" class="w-5 h-5"></i>
+        </div>
+        <h3 class="font-display font-extrabold text-lg mb-2">Cambios y revisiones</h3>
+        <p class="text-sm text-forest/75">Cada plan incluye sus rondas de ajustes puntuales. Pedir rehacer el video desde cero o cambiar la idea base ya editada se cotiza aparte.</p>
+      </div>
+
+      <div class="bg-white border-2 border-forest rounded-3xl p-6">
+        <div class="w-10 h-10 rounded-xl bg-mint text-forest flex items-center justify-center mb-4">
+          <i data-lucide="credit-card" class="w-5 h-5"></i>
+        </div>
+        <h3 class="font-display font-extrabold text-lg mb-2">Entrega y pagos</h3>
+        <p class="text-sm text-forest/75">El archivo final en alta calidad (sin marca de agua) se entrega una vez confirmado el pago acordado. El tiempo de entrega corre desde que llegan todos tus clips.</p>
+      </div>
+
+      <div class="bg-white border-2 border-forest rounded-3xl p-6">
+        <div class="w-10 h-10 rounded-xl bg-mint text-forest flex items-center justify-center mb-4">
+          <i data-lucide="x-octagon" class="w-5 h-5"></i>
+        </div>
+        <h3 class="font-display font-extrabold text-lg mb-2">Cancelaciones</h3>
+        <p class="text-sm text-forest/75">Una vez iniciada la edición no se realizan reembolsos totales por el tiempo y trabajo ya invertidos en el proyecto.</p>
+      </div>
+
+      <div class="bg-white border-2 border-forest rounded-3xl p-6">
+        <div class="w-10 h-10 rounded-xl bg-mint text-forest flex items-center justify-center mb-4">
+          <i data-lucide="lock" class="w-5 h-5"></i>
+        </div>
+        <h3 class="font-display font-extrabold text-lg mb-2">Privacidad de tu material</h3>
+        <p class="text-sm text-forest/75">Tus clips se usan únicamente para editar tu video. No se comparten ni se publican en el portafolio sin tu autorización.</p>
       </div>
     </div>
   </section>
