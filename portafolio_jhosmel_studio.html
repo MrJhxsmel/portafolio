@@ -62,39 +62,6 @@
     document.querySelectorAll('.reveal').forEach((el, i) => {
       el.style.transitionDelay = `${(i % 4) * 70}ms`;
     });
-
-    // Lógica del cuestionario interactivo paso a paso
-    const stepTitles = { 1: '¿Qué editamos?', 2: 'Formato y plan', 3: 'Tus datos' };
-    window.goQuizStep = function(step) {
-      document.querySelectorAll('.quiz-step').forEach((el) => {
-        el.classList.toggle('active', Number(el.dataset.step) === step);
-      });
-      document.getElementById('quiz-step-label').textContent = `Paso ${step} de 3`;
-      document.getElementById('quiz-step-title').textContent = stepTitles[step];
-      document.getElementById('quiz-progress-bar').style.width = `${(step / 3) * 100}%`;
-      if (step === 3) {
-        const cat = document.getElementById('video-type').value;
-        const fmt = document.getElementById('video-format').value;
-        document.getElementById('quiz-summary').textContent = `Selección: ${cat} · ${fmt}`;
-      }
-      lucide.createIcons();
-    };
-
-    document.querySelectorAll('[data-cat-val]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('[data-cat-val]').forEach((b) => b.classList.remove('selected'));
-        btn.classList.add('selected');
-        document.getElementById('video-type').value = btn.dataset.catVal;
-      });
-    });
-
-    document.querySelectorAll('[data-fmt-val]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('[data-fmt-val]').forEach((b) => b.classList.remove('selected'));
-        btn.classList.add('selected');
-        document.getElementById('video-format').value = btn.dataset.fmtVal;
-      });
-    });
   </script>
   <style>
     html { scroll-behavior: smooth; }
@@ -1307,6 +1274,42 @@
     }, { threshold: 0.1 });
 
     document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+  </script>
+  <script>
+    const stepTitles = { 1: '¿Qué editamos?', 2: 'Formato y plan', 3: 'Tus datos' };
+    window.goQuizStep = function(step) {
+      document.querySelectorAll('.quiz-step').forEach((el) => {
+        el.classList.toggle('active', Number(el.dataset.step) === step);
+      });
+      const label = document.getElementById('quiz-step-label');
+      const title = document.getElementById('quiz-step-title');
+      const bar = document.getElementById('quiz-progress-bar');
+      if (label) label.textContent = `Paso ${step} de 3`;
+      if (title) title.textContent = stepTitles[step];
+      if (bar) bar.style.width = `${(step / 3) * 100}%`;
+      if (step === 3) {
+        const cat = document.getElementById('video-type').value;
+        const fmt = document.getElementById('video-format').value;
+        document.getElementById('quiz-summary').textContent = `Selección: ${cat} · ${fmt}`;
+      }
+      if (window.lucide) lucide.createIcons();
+    };
+
+    document.querySelectorAll('[data-cat-val]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-cat-val]').forEach((b) => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        document.getElementById('video-type').value = btn.dataset.catVal;
+      });
+    });
+
+    document.querySelectorAll('[data-fmt-val]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-fmt-val]').forEach((b) => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        document.getElementById('video-format').value = btn.dataset.fmtVal;
+      });
+    });
   </script>
 </body>
 </html>
