@@ -126,7 +126,7 @@
     </nav>
   </header>
 
-  <!-- 2. Hero Editorial con GANCHO -->
+  <!-- 2. Hero Editorial -->
   <section id="inicio" class="relative pt-32 pb-16 px-4 max-w-6xl mx-auto text-center">
     <svg class="w-10 h-10 text-emeraldBrand spin-slow absolute top-28 left-8 md:left-20 opacity-90 pointer-events-none" viewBox="0 0 24 24" fill="currentColor">
       <path d="M12 0L14.8 9.2L24 12L14.8 14.8L12 24L9.2 14.8L0 12L9.2 9.2L12 0Z"/>
@@ -150,7 +150,7 @@
 
     <div class="hero-in mt-8 flex flex-wrap justify-center gap-3" style="animation-delay: 0.2s;">
       <a href="#contacto" class="bg-forest text-cream font-bold px-6 py-3 rounded-full hover:bg-emeraldBrand hover:text-forest transition-colors inline-flex items-center gap-2">
-        <i data-lucide="message-circle" class="w-4 h-4"></i> Pedir mi video ahora
+        <i data-lucide="mail" class="w-4 h-4"></i> Escríbeme por correo
       </a>
       <a href="#proyectos" class="pill-tag font-bold px-6 py-3 rounded-full hover:bg-mint transition-colors inline-flex items-center gap-2">
         Ver trabajos reales <i data-lucide="arrow-down" class="w-4 h-4"></i>
@@ -303,7 +303,7 @@
       <div class="border-2 border-forest rounded-3xl p-6 bg-white/70 card-hover reveal">
         <span class="font-display font-black text-3xl text-emeraldBrand">01</span>
         <h3 class="font-bold text-lg mt-2 mb-1">Me pasas tus clips</h3>
-        <p class="text-sm text-forest/75">Por Drive, WhatsApp o el enlace que te quede más cómodo.</p>
+        <p class="text-sm text-forest/75">Por Drive, WeTransfer o el enlace que te quede más cómodo en el correo.</p>
       </div>
       <div class="border-2 border-forest rounded-3xl p-6 bg-white/70 card-hover reveal">
         <span class="font-display font-black text-3xl text-emeraldBrand">02</span>
@@ -346,12 +346,12 @@
           ¿Puedo enviarte material para que armes mi video y sumarlo al portafolio?
           <i data-lucide="plus" class="w-4 h-4 transition-transform duration-200 group-open:rotate-45"></i>
         </summary>
-        <p class="text-sm text-forest/75 mt-3">¡Sí! Usa el formulario de abajo o escríbeme directo por WhatsApp y coordinamos.</p>
+        <p class="text-sm text-forest/75 mt-3">¡Sí! Usa el formulario de abajo o escríbeme directo a mrjhxsmel@gmail.com y coordinamos.</p>
       </details>
     </div>
   </section>
 
-  <!-- 9. Footer / Contacto con Mini-Formulario a WhatsApp -->
+  <!-- 9. Footer / Contacto solo por Correo -->
   <footer id="contacto" class="mt-16 bg-forest text-cream pt-16 pb-8 px-4 rounded-t-[2.5rem]">
     <div class="max-w-4xl mx-auto reveal">
       <div class="text-center mb-10">
@@ -361,8 +361,8 @@
         </h2>
       </div>
 
-      <!-- Mini-formulario que arma el mensaje de WhatsApp -->
-      <form id="wa-form" class="bg-cream text-forest rounded-3xl p-6 md:p-8 shadow-xl mb-10">
+      <!-- Mini-formulario que abre el correo pre-armado -->
+      <form id="email-form" class="bg-cream text-forest rounded-3xl p-6 md:p-8 shadow-xl mb-10">
         <div class="grid sm:grid-cols-2 gap-4 mb-4">
           <div>
             <label for="video-type" class="block text-xs font-extrabold uppercase tracking-wider mb-1.5">Tipo de video</label>
@@ -390,7 +390,7 @@
         </div>
         <button type="submit"
                 class="w-full bg-forest text-cream font-bold py-3.5 rounded-full hover:bg-emeraldBrand hover:text-forest transition-colors inline-flex items-center justify-center gap-2">
-          <i data-lucide="message-circle" class="w-4 h-4"></i> Enviar por WhatsApp (954 360 101)
+          <i data-lucide="mail" class="w-4 h-4"></i> Enviar correo a mrjhxsmel@gmail.com
         </button>
       </form>
 
@@ -411,14 +411,6 @@
       <p class="text-center text-xs text-cream/50 mt-4">© 2026 jhosmel — Edición de video.</p>
     </div>
   </footer>
-
-  <!-- Botón flotante de WhatsApp -->
-  <a href="https://wa.me/51954360101?text=Hola%20Jhosmel%2C%20quiero%20editar%20un%20video" target="_blank" rel="noopener noreferrer"
-     aria-label="Escribir por WhatsApp"
-     class="fixed bottom-5 right-5 z-40 bg-emeraldBrand text-forest font-bold p-3.5 rounded-full shadow-lg border-2 border-forest hover:bg-mint transition-colors flex items-center gap-2">
-    <i data-lucide="message-circle" class="w-5 h-5"></i>
-    <span class="hidden sm:inline text-xs font-extrabold pr-1">WhatsApp</span>
-  </a>
 
   <script>
     const projects = [
@@ -489,15 +481,17 @@
       lucide.createIcons();
     }
 
-    // Mini-formulario que abre WhatsApp con el mensaje armado
-    document.getElementById('wa-form').addEventListener('submit', (e) => {
+    // Mini-formulario que abre el correo con asunto y cuerpo pre-armados
+    document.getElementById('email-form').addEventListener('submit', (e) => {
       e.preventDefault();
       const type = document.getElementById('video-type').value;
       const format = document.getElementById('video-format').value;
       const note = document.getElementById('video-note').value.trim();
-      let msg = `Hola Jhosmel, quiero editar un video.\n• Tipo: ${type}\n• Formato: ${format}`;
-      if (note) msg += `\n• Detalle: ${note}`;
-      window.open(`https://wa.me/51954360101?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+      const subject = `Quiero editar un video: ${type}`;
+      let body = `Hola Jhosmel,\n\nQuiero editar un video.\n- Tipo: ${type}\n- Formato: ${format}`;
+      if (note) body += `\n- Detalle: ${note}`;
+      body += `\n\n¡Quedo atento!`;
+      window.location.href = `mailto:mrjhxsmel@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     });
 
     // Copiar correo
